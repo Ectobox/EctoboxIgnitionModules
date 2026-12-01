@@ -67,6 +67,7 @@ system.util.invokeAsynchronous(Work)
 |---|---|
 | `value` | The number, set when it is sent; null when empty. |
 | `label`, `labelPosition`, `labelWidth`, `placeholder`, `helper` | As the [Text Field](TextField.md): a floating label (or top, left, none), faint words in the empty box, words under it. |
+| `messageLine` | As the [Text Field](TextField.md): `keep` the line's room (default), `auto` (room only while it says something), or `over` (no room: the field is just its box, and what it says shows in a bubble under it, for a toolbar). |
 | `required` | Must not be empty. |
 | `min`, `max` | Hard limits: refused, never sent; the steppers stop there. |
 | `softMin`, `softMax`, `softMinMessage`, `softMaxMessage` | Soft limits: a warning in amber, and Enter twice to send. |

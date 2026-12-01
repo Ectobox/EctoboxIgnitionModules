@@ -120,6 +120,7 @@ over. A required field you only tabbed through doesn't complain until then.
 |---|---|
 | `label`, `labelPosition`, `labelWidth` | The field's name: `float` (in the box while empty, on its border after), `top`, `left` (with `labelWidth`, so a column of fields lines up) or `none` (a screen reader still says it). |
 | `placeholder`, `helper` | Faint words in the empty box; words under it. A warning or an error takes the helper's place while it shows. |
+| `messageLine` | Where the line under the box goes (the helper, messages, the count). `keep` (default): its room is always kept, so a message never moves what is below. `auto`: room only while it says something. `over`: it never takes room, so the field is just its box, for a toolbar or a tight row; what it says shows in a bubble under the box, over what follows (messages and results at once, the helper and the count while focused). |
 | `required`, `requiredMessage` | Must not be empty, and what it says. |
 | `minLength`, `maxLength`, `blockPastMax`, `countMode` | Length limits. Past `maxLength` a key is refused (the box nudges and says why), or with `blockPastMax` off it goes in and the field says how many too many. A count (42 / 50) shows `near` the limit, `always` or `never`. |
 | `type` | `text`, `email`, `url` (http or https), `ip`, `host`, `digits` (digits only), `password` (hidden, with an eye to show it and a Caps Lock warning). |

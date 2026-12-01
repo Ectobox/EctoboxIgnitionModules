@@ -193,6 +193,50 @@ The map works out its drawing from how the items connect, so it fits any box wit
 
 <img width="360" height="300" alt="The same coal yard in a 360 px box, as on a phone: the whole yard fits, with the labels that have room" src="assets/ProcessMap-5.png" />
 
+## Big maps: finding your way
+
+A map of a whole plant, hundreds or thousands of items, keeps up: zoomed out it is drawn in one piece, and zoomed in
+only what is in view is drawn in detail, so dragging and flying stay smooth. Everything below is under
+**`navigation`**; the defaults suit a big map, and a small one hardly shows it.
+
+- **The toolbar** (top left; `navigation.toolbar`): zoom out, the zoom (tap it for the whole map), zoom in, the whole
+  map, zoom to an area (drag a box; with a mouse, Shift + drag does it any time), bookmarks, find, and the next alarm
+  with a count.
+- **Bookmarks**: the map's own (`navigation.bookmarks`: each goes to an item, an area, a rect, or the whole map; keys 1
+  to 9 go to the first nine) and each person's. Move the map, type a name, Save. Where they are kept is
+  `navigation.bookmarkStore`: `browser` (default: this browser, one list per project, view, map and user; bind
+  `navigation.user` to `session.props.auth.user.userName` so people sharing a screen each have their own), `prop` (written to
+  `navigation.savedBookmarks`: bind it both ways to a tag or row of theirs and the list follows them to any screen),
+  or `none`.
+- **Find** (`/`): a few letters of a name or an area, in order, are enough: "flr l2" finds the fillers on Line 2. Pick
+  states (fault, warning…) to list only those. While you type the rest of the map dims; Enter goes to the first.
+- **Areas** (`navigation.areas`): named regions, drawn faintly with their names, found by find and used by bookmarks.
+- **The minimap** (bottom right, while zoomed in; `navigation.minimap`): the whole map with a box for what shows. Drag
+  the box, or tap a place to go there.
+- **Arrows to alarms out of view** (`navigation.alarmArrows`): zoomed in, an arrow at the edge points at each fault or
+  warning out of sight, one a direction with a count. Tap it to go to its worst alarm; tap again for the next that way.
+  N goes to the next alarm anywhere.
+- **Moving**: a flick keeps the map going, slowing to a stop (`navigation.momentum`). Bookmarks, find and arrows
+  **fly** there (out, across and in, so you see where you went), or `glide` or `jump` (`navigation.move`). Reduced motion
+  always jumps. `navigation.maxZoom` is how far in (12 is twelve times the whole map; a big plant wants 24 to 40).
+- **The mouse wheel** (`navigation.wheel`): `ctrl` (default: Ctrl + wheel zooms, the wheel scrolls the page), `pan`
+  (the wheel pans and Ctrl + wheel zooms, as design tools do) or `zoom`.
+- **Following faults**: `navigation.follow: faults` and a new fault takes the map there, never while someone is moving it.
+- **Opening at a place**: `navigation.startAt` names a bookmark, area or item. Bind it to a page URL parameter to link
+  straight to a place.
+
+**The view** is a property: **`view`** `{x, y, zoom}` (the middle of what shows, in grid units, and the zoom; 1 is the
+whole map) is written when the map comes to rest, and **`onViewChange`** fires with it and the rect shown. Set `view`
+from a binding or a script and the map goes there.
+
+**From a script**, on the component: `zoomToItem(name)`, `zoomToArea(name)`, `zoomToBookmark(name)`, `fit()` and
+`setView(x, y, zoom)`:
+
+```python
+map = self.getSibling('map')
+map.zoomToArea('Packaging hall')
+```
+
 ## Looks
 
 | Property | What it does |
@@ -210,6 +254,9 @@ Colours follow the project's theme, so light and dark themes just work.
 Every item is also a button in a list screen readers announce ("Map items"): Tab moves from item to item — the one
 the keyboard is on is outlined on the map — and Enter picks it, its state read out ("Incline 2: Fault"). Escape
 closes the details.
+
+With the map focused: arrow keys pan, `+` and `-` zoom, `0` shows the whole map, `1` to `9` go to bookmarks, `/` opens
+find, `N` goes to the next alarm and `F` to the picked item.
 
 ## When something is wrong
 
@@ -236,3 +283,4 @@ each beside exactly how it is built:
 | Pipes and process symbols | A pumping skid from tags: pipes with a pump, valve and exchanger in them, flow and level instruments, a tank, a mixer, a blower, and symbols from an uploaded icon library and from Material icons. Close the valve, trip the pump, start the feeder. |
 | Laying out a map | Each placement idea on the grid, beside its items; pipes with things in them; every kind of item. |
 | States without colour | Every state at every size, a grayscale switch, and a status bound to a checkbox. |
+| A big plant | About 400 items in twelve areas: the toolbar, bookmarks, find, the minimap, arrows to faults out of view, a fault the map follows, and zoom from a script. |
