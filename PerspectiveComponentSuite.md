@@ -39,6 +39,17 @@ restart, instead of eight.
 Every control works exactly as it did as a module of its own: the same components in the Designer palette, the same
 properties and events, and the same `system.ectobox.*` script functions.
 
+## Muted text
+
+Every control's quieter words (hints, captions, counts, empty text) use `--ecto-muted` when the theme sets it, and
+Perspective's `--neutral-60` when it doesn't. A theme whose grey is too faint for small text sets it once:
+
+```css
+:root { --ecto-muted: #5a6573; }
+```
+
+To change one control only, set its own token (`--ecto-grid-muted`, `--ecto-tb-muted` and the rest) on its style or a style class.
+
 ## Install
 
 1. Download **`Ectobox-Perspective-Component-Suite-8.3.modl`** from the

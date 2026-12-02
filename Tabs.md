@@ -32,6 +32,8 @@ Ectobox's Perspective controls.
 2. **Deep-select** the Tabs (double-click it, as for any container) and drop components onto it. A component dropped
    on an empty tab arrives inside a new column **Flex**, the tab's own container; the next one goes into that Flex.
    A Flex, Column or Coordinate container, or a view from the Project Browser, becomes the tab's container as it is.
+   Any other component placed straight on the Tabs (in JSON, or one per tab moved from a Tab Container) is that
+   tab's contents on its own, and is hidden while its tab is closed.
 3. Click the tabs in the Designer to switch between them and fill each.
 
 Each child of the Tabs names its tab in its **Position**, as `tabId`: the tab's `id`. That is how a tab finds its
@@ -88,7 +90,7 @@ A tab's own settings:
 | `size` | `small` 33 px, `medium` 40 (default), `large` 49, `touch` 56 for panel screens and gloves. |
 | `sizing` | `fit` (default): each tab as wide as its label. `fill`: the tabs share the width equally. `fixed`: every tab `tabWidth` wide, a long label ending in "…" with the whole label as its tooltip. |
 | `overflow` | When the tabs don't fit: `menu` (default) puts the rest under **More**; `scroll` scrolls the strip, with arrows. On the left or right the strip always scrolls. |
-| `color` | The colour of the open tab's line, fill or text. Blank uses the theme's accent. |
+| `color` | The colour of the open tab's line, fill or text. Blank uses the theme's accent. The open tab's words take 40% of it into the text colour: 4.5:1 or better on light and dark themes, whatever the accent. |
 
 Labels and counts are centred on their letters at every size, in the theme's own font. Light, dark and custom themes
 work through Perspective's theme variables. When the operating system asks for reduced motion, the line moves at once.
