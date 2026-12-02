@@ -47,7 +47,7 @@ Every placement setting is a dropdown or a number:
 |---|---|
 | `name` | What other items pick as their parent, and what `selected` holds when it's picked. |
 | `label` | The text drawn beside it. Blank shows the name. |
-| `kind` | Lines: `belt`, `pipe`. Bulk handling: `silo`, `bin`, `building`, `machine`. Process: `tank`, `mixer`, `pump`, `valve`, `motor`, `fan`, `exchanger`, `instrument`. Any icon: `symbol`. Also `value` (a number box) and `exit` (where material leaves the map). See [Kinds](#kinds). |
+| `kind` | Lines: `belt`, `pipe`, `rail`. Bulk handling: `silo`, `bin`, `building`, `machine`. Process: `tank`, `mixer`, `retort`, `pump`, `valve`, `motor`, `fan`, `exchanger`, `instrument`. Any icon: `symbol`. Also `value` (a number box) and `exit` (where material leaves the map). See [Kinds](#kinds). |
 | `icon` | With `kind: symbol`: the icon to draw, e.g. `material/science` or `processmap/screen` from a library you uploaded. |
 | `anchor` | `parent`: build on the parent (blank parent = the item before). `start`: stand on its own at `start`. |
 | `parent` | The item this one builds on — a dropdown of the map's other items. |
@@ -60,6 +60,7 @@ Every placement setting is a dropdown or a number:
 | `arrow` | An arrowhead where material leaves: `end`, `start` or `none`. |
 | `placement` | Nodes on a line: `beside` (default — next to it, in its `direction`) or `inline` (sitting in the line, turned to run along it). |
 | `labelSide`, `labelPriority` | Where the label goes (`auto` finds a clear spot) and which labels give way first on a small screen. |
+| `tentative` | Not yet confirmed: a machine on a drawing nobody has checked, a line a survey guessed at. Drawn faded with its name in italics and a ring of three dots at its corner; its details say *To confirm*. Its state still shows. |
 
 <img width="300" height="208" alt="On the grid: Main runs right from 0 to 4; Down turns down from Main's end; Feeder joins Down halfway, drawn out to the left" src="assets/ProcessMap-2.png" />
 
@@ -87,6 +88,8 @@ at `{x: 4, y: 0}` going down 2 — and everything else hangs off one of them.
 | `motor` | A circle with an M. | Its state. |
 | `fan` | A housing with three blades. | Its state: the blades turn while it runs. |
 | `exchanger` | Shell and tube. | Its state. |
+| `retort` | A pressure vessel on its side, its quick-opening door at the front (the left; the top when you make it taller than wide; `flow: reverse` puts it at the other end). | Its state, as a machine. |
+| `rail` | Two rails on sleepers: a track a shuttle or a tray car runs on. | Its state, as a belt: the sleepers move while it runs. |
 | `instrument` | An ISA balloon: the label's letters over its loop number (`FT 103`), a dashed lead to where it measures. | Its `value` beside the balloon. |
 | `symbol` | Any icon — Ignition's own, or a library you uploaded. | Its state, as the icon's colour and a ▶ / ■ badge. |
 
@@ -211,6 +214,14 @@ only what is in view is drawn in detail, so dragging and flying stay smooth. Eve
 - **Find** (`/`): a few letters of a name or an area, in order, are enough: "flr l2" finds the fillers on Line 2. Pick
   states (fault, warning…) to list only those. While you type the rest of the map dims; Enter goes to the first.
 - **Areas** (`navigation.areas`): named regions, drawn faintly with their names, found by find and used by bookmarks.
+  Give an area the **`items`** it holds and its box is drawn round them, `padding` grid units clear, and moves when they
+  do; a `*` stands for any run of letters, so `"* PK41"` is every item whose name ends in PK41. An entry naming another
+  area takes that area's box, so areas nest: a line inside its hall, the hall inside the plant. **`look: name`** shows only
+  the name, over where the box would be: a quiet way to name a line. Or give an area its own `x`, `y`, `w` and `h`.
+  Entries that match nothing show in the map's problems.
+- **Going to an item** (from find, a bookmark, an arrow, `follow` or `zoomToItem`) shows it in its place: the smallest
+  area round it in which it is still easy to see (its line, its hall), the item flashing. With no area round it, the
+  item shows with room on every side.
 - **The minimap** (bottom right, while zoomed in; `navigation.minimap`): the whole map with a box for what shows. Drag
   the box, or tap a place to go there.
 - **Arrows to alarms out of view** (`navigation.alarmArrows`): zoomed in, an arrow at the edge points at each fault or
@@ -281,6 +292,6 @@ each beside exactly how it is built:
 | A coal yard | Belts, feeders, a transfer house, silos and an incline from tags: trip a belt, start one, see its load and amps; the same yard at phone size. |
 | A bottling line, from tags | 48 machines on six lanes, each lit by its own State tag. |
 | Pipes and process symbols | A pumping skid from tags: pipes with a pump, valve and exchanger in them, flow and level instruments, a tank, a mixer, a blower, and symbols from an uploaded icon library and from Material icons. Close the valve, trip the pump, start the feeder. |
-| Laying out a map | Each placement idea on the grid, beside its items; pipes with things in them; every kind of item. |
+| Laying out a map | Each placement idea on the grid, beside its items; pipes with things in them; every kind of item, rails and retorts among them; an item still to confirm; areas drawn round what they hold, a hall holding two named lines. |
 | States without colour | Every state at every size, a grayscale switch, and a status bound to a checkbox. |
-| A big plant | A snack bakery of about 450 items in eleven areas: intake, silos and utilities, then three lines running down through mixing, forming, the ovens, cooling, packaging and palletising to the warehouse and the docks. The toolbar, bookmarks, find, the minimap, arrows to faults out of view, a fault the map follows, and zoom from a script. |
+| A big plant | A snack bakery of about 450 items in eleven areas: intake, silos and utilities, then three lines running down through mixing, forming, the ovens, cooling, packaging and palletising to the warehouse and the docks. The toolbar, bookmarks, find, the minimap, arrows to faults out of view, a fault the map follows (shown with its own line: each line's oven and packing lanes are areas inside their hall), a planned lane drawn as to confirm, and zoom from a script. |
