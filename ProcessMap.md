@@ -283,4 +283,4 @@ each beside exactly how it is built:
 | Pipes and process symbols | A pumping skid from tags: pipes with a pump, valve and exchanger in them, flow and level instruments, a tank, a mixer, a blower, and symbols from an uploaded icon library and from Material icons. Close the valve, trip the pump, start the feeder. |
 | Laying out a map | Each placement idea on the grid, beside its items; pipes with things in them; every kind of item. |
 | States without colour | Every state at every size, a grayscale switch, and a status bound to a checkbox. |
-| A big plant | About 400 items in twelve areas: the toolbar, bookmarks, find, the minimap, arrows to faults out of view, a fault the map follows, and zoom from a script. |
+| A big plant | A snack bakery of about 450 items in eleven areas: intake, silos and utilities, then three lines running down through mixing, forming, the ovens, cooling, packaging and palletising to the warehouse and the docks. The toolbar, bookmarks, find, the minimap, arrows to faults out of view, a fault the map follows, and zoom from a script. |
