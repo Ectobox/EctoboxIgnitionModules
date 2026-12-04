@@ -306,18 +306,52 @@ exactly those show, in that order.
 **Type is not format.** The type is what the value is; the format is only how it looks. Sorting, copying and export
 always use the real value: a yield of 0.9452 shown as 94.5% copies into Excel as 0.9452.
 
-### Display: width, pinning, alignment, wrapping, header bands
+### Display: width, pinning, alignment, wrapping, header bands, folding
 
 | Key | Notes |
 |---|---|
 | `display.visible` | Show this column. A hidden column can still be grouped by and read by formulas. |
-| `display.width` | Width in pixels. `0` (default) fits the header and the values. |
+| `display.width` | Width in pixels. `0` (default) fits the header and the values: every row up to 10,000, past that the first 200 and an even spread of the rest. |
 | `display.minWidth` / `display.maxWidth` | The narrowest and widest the column can be resized or fitted to (default 60 and 600). |
+| `display.grow` | A share of the width left over when the columns don't fill the grid, so a wide screen has no empty strip on the right. `1` for one share, `2` for twice as much; `0` (default) keeps its width. Never past `maxWidth`. A column a user has resized keeps the width they gave it. |
 | `display.pinned` | `none`, `left` or `right`: keep the column in view while scrolling sideways. Pin the work order on the left and its status on the right, and the rest slides between. |
 | `display.align` | `auto` (numbers right, true/false centered, everything else left), `left`, `center` or `right`. The header follows its column. |
 | `display.wrap` | Wrap long text onto more lines; the row grows to fit, up to `appearance.maxLines`. For notes and comments. A little slower than fixed rows on very large tables. |
 | `display.fixed` | Users can't drag, pin, unpin or hide this column. |
+| `display.priority` | Fold this column into the row's panel when the grid is too narrow for every column, instead of scrolling sideways. The highest number folds first and `1` last; on a tie, the column further right goes first. `0` (default) never folds, and neither does a pinned column. See [Columns that fold on a narrow screen](#columns-that-fold-on-a-narrow-screen). |
+| `display.placement` | `grid` (default): a column, folding only as its priority says. `panel`: always in the row's panel, at every width. For long notes and comments that would make a column far too wide. |
 | `display.headerBand` | A label over the header, shared with neighboring columns that have the same label. "Quality" over Good, Scrap and Yield. |
+
+### Columns that fold on a narrow screen
+
+Give the columns a priority, and a grid that is too narrow folds the less important ones into each row's panel instead
+of scrolling sideways. On a phone the supervisor sees the work order and its status; the part, line, quantities and
+notes are one tap away.
+
+```
+WorkOrder  priority 0   never folds
+Status     priority 0   never folds
+Part       priority 1   folds last
+Line, Due  priority 2
+Qty        priority 3
+Good       priority 4
+Scrap      priority 5
+Notes      priority 6   folds first          (or placement: panel, so it is never a column)
+```
+
+- **Opening a row.** Once anything folds, the first column shows a chevron: click it, or press Ctrl+Enter, to show the
+  folded fields under the row, label over value, as many across as fit. Each field is as wide as its values need on
+  one line (a date and time takes two fields' room rather than wrapping); a column that wraps (`display.wrap`) takes
+  a whole line, up to 10 lines, the rest in its tooltip.
+- **"+N" in the first header** says how many columns folded and names them in its tooltip. Click it to open or close
+  every row. With `detail.single` it only says what folded.
+- **Editing.** An editable folded field is edited in the panel: click it (or Tab to it and press Enter), type, then
+  Enter to keep, Escape to put it back, or Tab to keep it and go to the next field. The same checks and events as a cell.
+- **With a detail view.** If the grid also has `detail.mode`, the view shows under the folded fields, at its own
+  `detail.height`.
+- Folding follows the grid's width live: widen the window and the columns come back. A column a user has resized is
+  measured at their width. Folded columns still export and stay in the column chooser, and a sort or filter set on
+  one keeps working while it is folded.
 
 ### Format
 
@@ -838,7 +872,8 @@ self.props.data = rows + children
 
 ## Master-detail
 
-`detail` opens a panel under a row, from the chevron at the start of the row or with Ctrl+Enter.
+`detail` opens a panel under a row, from the chevron at the start of the row or with Ctrl+Enter. Columns folded on a
+narrow screen ([`display.priority`](#columns-that-fold-on-a-narrow-screen)) show in the same panel, over the view.
 
 | Key | Notes |
 |---|---|
@@ -942,7 +977,7 @@ Layout. `layout` says what they may change and where their changes are kept:
 
 | Key | Notes |
 |---|---|
-| `layout.persist` | `user` (default): saved on the gateway for the signed-in user, and back every time they open the view, on any device. A session with nobody signed in keeps it for the session. `session`: kept until the session ends. `none`: until the view closes. Nothing is kept from the Designer. |
+| `layout.persist` | `user` (default): saved on the gateway for the signed-in user, and back every time they open the view, on any device. With nobody signed in it is kept in the browser, as `browser` does. `browser`: kept in this browser's local storage and back every time the view opens in it, whoever uses it; for a shared panel PC. A private window, or a browser that refuses site data, keeps it only until the view closes. `session`: kept until the session ends. `none`: until the view closes. Nothing is kept from the Designer. |
 | `layout.key` | Grids with the same key share one saved layout: the same grid on several views. Leave it empty for a layout per view and component. For an embedded view used in several places, bind it to something that tells them apart. |
 | `layout.allowReorder` / `allowResize` / `allowPin` / `allowHide` | What users may change. |
 
@@ -1136,7 +1171,7 @@ grand totals.
 | `editing` | `commit` (`cell` or `batch`), `allowAdd`, `allowDelete`; `changes` is written by the grid. |
 | `export` | `showButton`, `menu`, `excel`, `csv`, `pdf`, `fileName`, `csvDelimiter`, `pdfPaper`, `pdfOrientation`, `pdfTitle`. |
 | `dragDrop` | `dragOut`, `dropIn`, `group`. |
-| `layout` | `persist` (`user`, `session`, `none`), `key`, `allowReorder`, `allowResize`, `allowPin`, `allowHide`. |
+| `layout` | `persist` (`user`, `browser`, `session`, `none`), `key`, `allowReorder`, `allowResize`, `allowPin`, `allowHide`. |
 | `state` | What users have changed about the columns: `order`, `widths`, `pinned`, `visible`. Written by the grid. |
 | `messages.noData` | Shown when there are no rows. Default "No rows to show". |
 | `style` | The component's own style. |
