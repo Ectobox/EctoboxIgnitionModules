@@ -597,6 +597,27 @@ to a number), with matches highlighted. `filtering.search` holds the text: set o
 
 When anything is filtered, the grid says so, for example "Showing 120 of 2,292 rows", with the filters in words.
 
+**What passes, for your scripts.** `filtering.shown` is set by the grid (read it, don't set it) whenever the filters,
+the search or the data change: `count`, how many rows pass, and in bound mode `rows`, the indexes into `props.data` of
+the rows that pass, lowest first (read it from the component, `self.props.filtering.shown`: `currentValue` holds
+it wrapped). In gateway and function modes the browser never has every row, so `rows` is `None`;
+`count` is still right. Stat cards over a grid can total exactly what it shows, whether the user filtered in the grid
+or somewhere else:
+
+```python
+# Property change script on the grid's filtering.shown: the cards above the grid follow its filters and search
+def valueChanged(self, previousValue, currentValue, origin, missedEvents):
+    shown = self.props.filtering.shown
+    if shown.rows is None:
+        return  # gateway or function mode: only shown.count is known
+    data = self.props.data
+    if hasattr(data, 'getColumnNames'):
+        data = system.dataset.toPyDataSet(data)  # props.data bound to a query is a dataset
+    rows = [data[r] for r in shown.rows]
+    self.view.custom.items = len(set(r['Item'] for r in rows))
+    self.view.custom.available = sum(r['Qty'] for r in rows if r['Status'] == 'Available')
+```
+
 **Grouping.** Users group by dragging a header into the group panel (`grouping.showPanel`) or from the header menu.
 Each group gets a header row with its value, its row count and its subtotals. `grouping.fields` holds the grouping,
 outermost first (`field`, `direction`); set it for a starting grouping. `grouping.startCollapsed` opens groups
@@ -978,6 +999,7 @@ Layout. `layout` says what they may change and where their changes are kept:
 | Key | Notes |
 |---|---|
 | `layout.persist` | `user` (default): saved on the gateway for the signed-in user, and back every time they open the view, on any device. With nobody signed in it is kept in the browser, as `browser` does. `browser`: kept in this browser's local storage and back every time the view opens in it, whoever uses it; for a shared panel PC. A private window, or a browser that refuses site data, keeps it only until the view closes. `session`: kept until the session ends. `none`: until the view closes. Nothing is kept from the Designer. What is kept: column order, widths, pins and hidden columns, and also the sort, the column filters and the grouping, so a filter a user set is still on next time. Reset Layout puts the designed ones back. |
+| `layout.keep` | What a saved layout keeps. `view` (default): the columns and also the sort, the column filters and the grouping. `columns`: only column order, widths, pins and hidden columns; the sort, filters and grouping a user sets last until the view closes, and any already saved in their layout are not read. |
 | `layout.key` | Grids with the same key share one saved layout: the same grid on several views. Leave it empty for a layout per view and component. For an embedded view used in several places, bind it to something that tells them apart. |
 | `layout.allowReorder` / `allowResize` / `allowPin` / `allowHide` | What users may change. |
 
