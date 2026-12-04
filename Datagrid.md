@@ -977,7 +977,7 @@ Layout. `layout` says what they may change and where their changes are kept:
 
 | Key | Notes |
 |---|---|
-| `layout.persist` | `user` (default): saved on the gateway for the signed-in user, and back every time they open the view, on any device. With nobody signed in it is kept in the browser, as `browser` does. `browser`: kept in this browser's local storage and back every time the view opens in it, whoever uses it; for a shared panel PC. A private window, or a browser that refuses site data, keeps it only until the view closes. `session`: kept until the session ends. `none`: until the view closes. Nothing is kept from the Designer. |
+| `layout.persist` | `user` (default): saved on the gateway for the signed-in user, and back every time they open the view, on any device. With nobody signed in it is kept in the browser, as `browser` does. `browser`: kept in this browser's local storage and back every time the view opens in it, whoever uses it; for a shared panel PC. A private window, or a browser that refuses site data, keeps it only until the view closes. `session`: kept until the session ends. `none`: until the view closes. Nothing is kept from the Designer. What is kept: column order, widths, pins and hidden columns, and also the sort, the column filters and the grouping, so a filter a user set is still on next time. Reset Layout puts the designed ones back. |
 | `layout.key` | Grids with the same key share one saved layout: the same grid on several views. Leave it empty for a layout per view and component. For an embedded view used in several places, bind it to something that tells them apart. |
 | `layout.allowReorder` / `allowResize` / `allowPin` / `allowHide` | What users may change. |
 
