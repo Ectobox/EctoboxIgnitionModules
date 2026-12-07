@@ -54,3 +54,4 @@ Key facts:
 ## Optional
 
 - [README](https://raw.githubusercontent.com/Ectobox/EctoboxIgnitionModules/main/README.md): the module list with download links
+- [Everything in one file](https://raw.githubusercontent.com/Ectobox/EctoboxIgnitionModules/main/llms-full.txt): every page above, in full, in one plain-text file (about 120,000 tokens)
