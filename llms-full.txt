@@ -5026,11 +5026,12 @@ system.ectobox.alerts.ShowToast("Heads up", "Batch finished.", "info", 3000, ses
 
 ## `system.ectobox.alerts.ShowMessageBox`
 
-`ShowMessageBox(title, message, [type], [buttons], [resultType], [sessionId], [pageId])`
+`ShowMessageBox(title, message, [type], [buttons], [resultType], [sessionId], [pageId], [input])`
 
 Pops a modal dialog (backdrop, icon by `type`, title, message, buttons). The result is **asynchronous** —
 when the user clicks a button, the Alert Host posts a Perspective session message carrying
-`{id, button, buttonIndex}`. Add a message handler for `resultType` to react.
+`{id, button, buttonIndex}`, plus `text` when the box asks for one (see `input`). Add a message handler for
+`resultType` to react.
 
 | Arg | Type | Default | Notes |
 |---|---|---|---|
@@ -5039,6 +5040,7 @@ when the user clicks a button, the Alert Host posts a Perspective session messag
 | `buttons` | `list[str]` | `["OK"]` | Button labels, left→right. The **last** button is styled primary. |
 | `resultType` | `str` | `ectobox.alerts.messageBoxResult` | Message type posted with the choice. |
 | `sessionId`/`pageId` | `str` | current session / all pages | Target a session (required from gateway scope); `pageId` narrows to one page — see [Scope](#scope-session-vs-page). |
+| `input` | `bool` or `dict` | none | A field to type an answer into, under the message. `True` for a plain one, or a dict of the options below. |
 
 ```python
 # Show a confirm:
@@ -5049,6 +5051,37 @@ clickedButton = payload.get("button")   # None if dismissed (Escape)
 if clickedButton == "Delete":
     ...  # do the delete
 ```
+
+**Asking for a typed answer.** Pass `input` and the box gets a text field; the result then carries `text`, what was
+typed, with whichever button was pressed (`None` if dismissed with Escape). Give it by keyword, so the arguments before
+it can stay out:
+
+```python
+system.ectobox.alerts.ShowMessageBox(
+    "Put LOT-2608-0417 on quality hold?",
+    "The lot stays in the warehouse until quality releases it.",
+    "warn", ["Cancel", "Hold lot"],
+    resultType="lotHold",
+    input={"label": "Reason for the hold", "placeholder": "What did you see?",
+           "multiline": True, "required": True, "maxLength": 200})
+
+# message handler 'lotHold':
+if payload.get("button") == "Hold lot":
+    note = payload.get("text").strip()
+```
+
+| `input` option | Default | What it does |
+|---|---|---|
+| `label` | none | Shown above the field. |
+| `placeholder` | none | A grey hint while the field is empty. |
+| `value` | `""` | Text the field starts with, selected, so typing replaces it. |
+| `multiline` | `False` | A box of several lines. Enter then starts a new line and Ctrl+Enter presses the last button. |
+| `required` | `False` | The last (primary) button stays disabled until something other than spaces is typed. The other buttons, and Escape, still close the box. |
+| `maxLength` | `1000` | The most characters the field takes, up to 10,000. |
+
+The field takes the focus when the box opens, and Enter presses the last button. `required` and `maxLength` are
+checked on the gateway as well as in the browser, so a result your handler receives always keeps to them. A misspelt
+option is an error where `ShowMessageBox` is called.
 
 ## `system.ectobox.alerts.ShowLoading` / `CloseLoading`
 
