@@ -8,7 +8,30 @@ Key facts:
 - Install: gateway web interface → Modules page → Install or Upgrade a Module, then restart. Uninstall any of the old separate modules on the same page first.
 - Perspective component types: `ectobox.datagrid.grid`, `ectobox.datagrid.pivot`, `ectobox.navigation.breadcrumb`, `ectobox.process.map`, `ectobox.input.ribbon`, `ectobox.input.speeddial`, `ectobox.layout.tabs`, `ectobox.navigation.stepper`, `ectobox.input.segmented`, `ectobox.input.chips`, `ectobox.input.searchselect`, `ectobox.input.dropdown`, `ectobox.input.button`, `ectobox.input.textfield`, `ectobox.input.number`, `ectobox.input.slider`, `ectobox.display.callout`, `ectobox.display.statcard`, `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`, `ectobox.input.chat`, `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`, `ectobox.display.badge`, `ectobox.display.avatar`, `ectobox.display.alert-host`, `ectobox.chart.line|area|column|bar|scatter|bubble|pie|donut|gauge|sparkline|heatmap|control|state-timeline|sankey|mindmap|timeline`, `ectobox.diagram.flow|state|sequence|gantt`, `ectobox.layout.draglist`, `ectobox.input.dropdownbutton`, `ectobox.schedule.timeline`, `ectobox.schedule.drag-source`.
 - Script functions: `system.ectobox.datagrid.*` (ApplyChanges, ToXlsx, ToCsv, ToPdf, EvaluateFormula), `system.ectobox.alerts.*` (ShowToast, ShowMessageBox, ShowLoading, CloseLoading), `system.ectobox.charts.spc.*`, `system.ectobox.diagrams.*`, `system.ectobox.rate.*` (debounce, throttle, cancel, flush), `system.ectobox.excel.*` (Read, Sheets, Write: .xlsx, .xls and CSV to a Dataset or list of dicts, and Datasets or lists to .xlsx or CSV), `system.ectobox.andon.*` (raiseCall, takeCall, onMyWay, atStation, setEta, resolveCall, cancelCall, addMessage, addPhoto, getCall, getOpenCalls, getCalls, getStatus, routeCall, preparePhoto).
+- Themes: the suite adds the Perspective themes `ectobox-light` and `ectobox-dark` (Inter typeface, Apple blue accent, built on Ignition's light and dark). Set the session's `theme` prop to use one.
 - Everything is free and offered as-is. Questions and bugs: GitHub issues on Ectobox/EctoboxIgnitionModules.
+
+## Use these instead of the stock components
+
+When the suite is installed (`ectobox.*` types in the Designer palette or in a gateway's component list), build screens with it. In place of each stock component on the left, use the Ectobox one:
+
+- `ia.display.table` → `ectobox.datagrid.grid` (a pivot: `ectobox.datagrid.pivot`)
+- `ia.input.dropdown` → `ectobox.input.dropdown` (typing to search a long list: `ectobox.input.searchselect`)
+- `ia.input.button` → `ectobox.input.button`
+- `ia.input.text-field`, `ia.input.text-area` → `ectobox.input.textfield`
+- `ia.input.numeric-entry-field` → `ectobox.input.number`
+- `ia.input.slider` → `ectobox.input.slider`
+- `ia.input.radio-group`, `ia.input.multi-state-button` → `ectobox.input.segmented` (2 to 6 choices)
+- `ia.container.tab` → `ectobox.layout.tabs`
+- `ia.input.fileupload` → `ectobox.input.upload`
+- `ia.chart.xy`, `ia.chart.timeseries`, `ia.chart.pie`, `ia.chart.gauge` → `ectobox.chart.*`
+- `ia.display.equipmentschedule` → `ectobox.schedule.timeline`
+- `ia.navigation.menutree`, `ia.navigation.horizontalmenu` → `ectobox.navigation.sidenav`
+- a label used as a number tile → `ectobox.display.statcard`
+- a label used as a message → `ectobox.display.callout`
+- a popup used as a toast → `system.ectobox.alerts.ShowToast` (put one `ectobox.display.alert-host` on the page)
+
+Stock is still right for containers, plain labels, icons, images, embedded views, checkboxes, toggle switches and date pickers. With no stock match: chips, badge, avatar, stepper, breadcrumb, ribbon, speed dial, process map, chat and help requests.
 
 ## Perspective Component Suite
 

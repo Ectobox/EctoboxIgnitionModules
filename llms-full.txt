@@ -8,6 +8,7 @@ Key facts:
 - Install: gateway web interface → Modules page → Install or Upgrade a Module, then restart. Uninstall any of the old separate modules on the same page first.
 - Perspective component types: `ectobox.datagrid.grid`, `ectobox.datagrid.pivot`, `ectobox.navigation.breadcrumb`, `ectobox.process.map`, `ectobox.input.ribbon`, `ectobox.input.speeddial`, `ectobox.layout.tabs`, `ectobox.navigation.stepper`, `ectobox.input.segmented`, `ectobox.input.chips`, `ectobox.input.searchselect`, `ectobox.input.dropdown`, `ectobox.input.button`, `ectobox.input.textfield`, `ectobox.input.number`, `ectobox.input.slider`, `ectobox.display.callout`, `ectobox.display.statcard`, `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`, `ectobox.input.chat`, `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`, `ectobox.display.badge`, `ectobox.display.avatar`, `ectobox.display.alert-host`, `ectobox.chart.line|area|column|bar|scatter|bubble|pie|donut|gauge|sparkline|heatmap|control|state-timeline|sankey|mindmap|timeline`, `ectobox.diagram.flow|state|sequence|gantt`, `ectobox.layout.draglist`, `ectobox.input.dropdownbutton`, `ectobox.schedule.timeline`, `ectobox.schedule.drag-source`.
 - Script functions: `system.ectobox.datagrid.*` (ApplyChanges, ToXlsx, ToCsv, ToPdf, EvaluateFormula), `system.ectobox.alerts.*` (ShowToast, ShowMessageBox, ShowLoading, CloseLoading), `system.ectobox.charts.spc.*`, `system.ectobox.diagrams.*`, `system.ectobox.rate.*` (debounce, throttle, cancel, flush), `system.ectobox.excel.*` (Read, Sheets, Write: .xlsx, .xls and CSV to a Dataset or list of dicts, and Datasets or lists to .xlsx or CSV), `system.ectobox.andon.*` (raiseCall, takeCall, onMyWay, atStation, setEta, resolveCall, cancelCall, addMessage, addPhoto, getCall, getOpenCalls, getCalls, getStatus, routeCall, preparePhoto).
+- Themes: the suite adds the Perspective themes `ectobox-light` and `ectobox-dark` (Inter typeface, Apple blue accent, built on Ignition's light and dark). Set the session's `theme` prop to use one.
 - Everything is free and offered as-is. Questions and bugs: GitHub issues on Ectobox/EctoboxIgnitionModules.
 
 This file holds every page llms.txt links to, in full, one after another. Each page starts with a line
@@ -56,6 +57,17 @@ restart, instead of eight.
 
 Every control works exactly as it did as a module of its own: the same components in the Designer palette, the same
 properties and events, and the same `system.ectobox.*` script functions.
+
+## Themes
+
+The suite adds two Perspective themes to the gateway: **`ectobox-light`** and **`ectobox-dark`**. They build on
+Ignition's own light and dark themes, so stock components follow them too. Both use the Inter typeface (Latin, SIL Open
+Font License), served by the module, or the copy installed on the computer if there is one. The accent is Apple's blue,
+#007AFF in light and #0A84FF in dark, with white text on it. Ignition's primary and secondary buttons get even padding
+and a 32 px height.
+
+To start every session in one, set `theme` in the project's Session Properties to `ectobox-light` or `ectobox-dark`.
+To let users switch, bind a Dropdown's or Segmented Control's `value` both ways to `session.props.theme`.
 
 ## Muted text
 
@@ -690,7 +702,8 @@ The same language runs in scripts: see `EvaluateFormula` under [Scripting](#scri
 **Sorting.** Click a header to sort; Shift+click adds a second key. `sort` holds the current sort, first key first
 (`field`, `direction`: `ascending` or `descending`). Set it for the starting sort.
 
-**Filtering.** Each header has a filter menu (the funnel): an Excel-style list of the column's values to tick, plus
+**Filtering.** Each header has a filter menu (the funnel), always at the header's right edge, whatever the column's
+alignment: an Excel-style list of the column's values to tick, plus
 conditions that fit the column's type. Everything users choose is written to `filtering.filters`, so you can bind it,
 set a starting filter, or read it in a script:
 
@@ -2451,7 +2464,7 @@ A tab's own settings:
 | Property | Choices |
 |---|---|
 | `look` | `underline` (default): a line under the open tab. `pill`: the open tab in a rounded fill. `boxed`: folder tabs joined to their contents. |
-| `appearance` | `soft` (default): the open pill or box is a tint of the colour. `solid`: filled with the colour and white text, counts in white. An underline is solid either way. |
+| `appearance` | `soft` (default): the open pill or box is a tint of the colour. `solid`: filled with the colour and white text, counts in white (near-black on a light colour such as yellow). An underline is solid either way. |
 | `placement` | `top` (default), `bottom`, `left`, `right`, or `none` (no strip: Back and Next, or a stepper, set `current`). |
 | `size` | `small` 33 px, `medium` 40 (default), `large` 49, `touch` 56 for panel screens and gloves. |
 | `sizing` | `fit` (default): each tab as wide as its label. `fill`: the tabs share the width equally. `fixed`: every tab `tabWidth` wide, a long label ending in "…" with the whole label as its tooltip. |
@@ -2655,7 +2668,8 @@ to six options a user should see at once: a report's period, a machine's mode, h
 - **One value.** `value` is the picked option's value; bind it both ways. A user's pick writes it and fires `onChange`;
   a binding's change moves the thumb and fires nothing.
 - **Fits any width.** `fit` makes each option as wide as its label; `stretch` shares the width. When it gets too narrow,
-  labels end in an ellipsis with the whole label as a tooltip. It never wraps. When the options wouldn't fit even cut
+  `fit` shortens only the longest labels, each no more than it must, so a short one like "All" stays whole. A shortened
+  label ends in an ellipsis with the whole label as a tooltip. It never wraps. When the options wouldn't fit even cut
   to 56 px each, they keep their own widths and the row scrolls (wheel, swipe or arrow keys), with the picked option
   brought into view.
 - **Built for panels.** A touch size of 48 px, icons from Lucide or any Ignition icon library, counts, and options a
@@ -3199,7 +3213,7 @@ percentage, then a tick or a cross.
   for touch tiles; a count (Alarms 3) or a dot.
 - **The theme's colours, or yours.** primary, secondary, success, warning, danger and info come from the Perspective
   theme, so light, dark and custom themes just work. Pick your own background and text colour in the Designer's colour
-  picker; left empty, the text on a filled button is white or near-black, whichever reads.
+  picker; left empty, the text on a filled button is white, or near-black on a light colour (yellow, amber, light green, light grey).
 - **Five looks, four sizes.** solid, soft, outline, quiet and link; 29, 34, 41 and 48 px, the same heights as the
   Dropdown and the Segmented Control, so they line up in a row.
 - **Hold to confirm.** Press and hold: a thick line runs around the border, and it fires when the line closes. Let go
@@ -4726,7 +4740,7 @@ Items in the Segmented Control, Chips, Tabs and Stepper take a badge of their ow
 | `icon` | label: an icon before the text. icon: the icon the count sits on. A Lucide or any Ignition icon. |
 | `mark` | kind icon: `count` (default) or `dot`: a dot in the tone on the icon's corner (a bell with something new). The dot shows unless `count` is bound and says 0; `pulse` makes it breathe. |
 | `tone` | `neutral` (default), `accent` (the theme's), `good`, `warning`, `bad`, `info`, `violet`, `teal`. |
-| `color` | A colour of your own instead of `tone`. On solid, the text is white or dark, whichever reads better on it. |
+| `color` | A colour of your own instead of `tone`. On solid, the text is white, or near-black on a light colour (yellow, amber, light green, light grey). |
 | `appearance` | `soft` (default): a tint with text in a deeper shade. `solid`: filled. `outline`: a line in the colour. |
 | `shape` | `pill` (default), `rounded` or `square`. |
 | `size` | `small` 16 px, `medium` 21 (default), `large` 24, `touch` 32. A dot's words are 12, 14, 16 and 18 px. With kind icon, the icon is 20, 24, 32 or 40 px and its count 16 px (small, medium) or 21 (large, touch). |
@@ -4837,7 +4851,7 @@ room as the person it hides. Bind `people` to a query or a script's list.
 | `image` | A picture's address. It fills the shape; if it can't be loaded, the initials show. |
 | `icon` | An icon instead of initials, for a machine or a line (a Lucide or any Ignition icon). A picture or `text` wins. |
 | `tone` | The colour. Empty (default) picks from the name: accent, good, violet or teal, the same for that name every time. Set it to use any colour, red and amber included. |
-| `color` | A colour of your own instead of `tone`. On solid, the initials are white or dark, whichever reads better. |
+| `color` | A colour of your own instead of `tone`. On solid, the initials are white, or near-black on a light colour (yellow, amber, light green, light grey). |
 | `appearance` | `soft` (default): a tint with initials in a deeper shade. `solid`: filled, white initials. |
 | `shape` | `circle` (default) for people, `rounded` for machines, lines, sites and teams. |
 | `size` | `small` 28 px, `medium` 40 (default), `large` 56, `touch` 64. |

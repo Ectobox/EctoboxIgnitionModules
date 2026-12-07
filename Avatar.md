@@ -79,7 +79,7 @@ room as the person it hides. Bind `people` to a query or a script's list.
 | `image` | A picture's address. It fills the shape; if it can't be loaded, the initials show. |
 | `icon` | An icon instead of initials, for a machine or a line (a Lucide or any Ignition icon). A picture or `text` wins. |
 | `tone` | The colour. Empty (default) picks from the name: accent, good, violet or teal, the same for that name every time. Set it to use any colour, red and amber included. |
-| `color` | A colour of your own instead of `tone`. On solid, the initials are white or dark, whichever reads better. |
+| `color` | A colour of your own instead of `tone`. On solid, the initials are white, or near-black on a light colour (yellow, amber, light green, light grey). |
 | `appearance` | `soft` (default): a tint with initials in a deeper shade. `solid`: filled, white initials. |
 | `shape` | `circle` (default) for people, `rounded` for machines, lines, sites and teams. |
 | `size` | `small` 28 px, `medium` 40 (default), `large` 56, `touch` 64. |

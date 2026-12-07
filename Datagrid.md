@@ -571,7 +571,8 @@ The same language runs in scripts: see `EvaluateFormula` under [Scripting](#scri
 **Sorting.** Click a header to sort; Shift+click adds a second key. `sort` holds the current sort, first key first
 (`field`, `direction`: `ascending` or `descending`). Set it for the starting sort.
 
-**Filtering.** Each header has a filter menu (the funnel): an Excel-style list of the column's values to tick, plus
+**Filtering.** Each header has a filter menu (the funnel), always at the header's right edge, whatever the column's
+alignment: an Excel-style list of the column's values to tick, plus
 conditions that fit the column's type. Everything users choose is written to `filtering.filters`, so you can bind it,
 set a starting filter, or read it in a script:
 

@@ -10,7 +10,7 @@ percentage, then a tick or a cross.
   for touch tiles; a count (Alarms 3) or a dot.
 - **The theme's colours, or yours.** primary, secondary, success, warning, danger and info come from the Perspective
   theme, so light, dark and custom themes just work. Pick your own background and text colour in the Designer's colour
-  picker; left empty, the text on a filled button is white or near-black, whichever reads.
+  picker; left empty, the text on a filled button is white, or near-black on a light colour (yellow, amber, light green, light grey).
 - **Five looks, four sizes.** solid, soft, outline, quiet and link; 29, 34, 41 and 48 px, the same heights as the
   Dropdown and the Segmented Control, so they line up in a row.
 - **Hold to confirm.** Press and hold: a thick line runs around the border, and it fires when the line closes. Let go

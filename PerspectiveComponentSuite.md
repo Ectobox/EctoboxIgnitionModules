@@ -39,6 +39,17 @@ restart, instead of eight.
 Every control works exactly as it did as a module of its own: the same components in the Designer palette, the same
 properties and events, and the same `system.ectobox.*` script functions.
 
+## Themes
+
+The suite adds two Perspective themes to the gateway: **`ectobox-light`** and **`ectobox-dark`**. They build on
+Ignition's own light and dark themes, so stock components follow them too. Both use the Inter typeface (Latin, SIL Open
+Font License), served by the module, or the copy installed on the computer if there is one. The accent is Apple's blue,
+#007AFF in light and #0A84FF in dark, with white text on it. Ignition's primary and secondary buttons get even padding
+and a 32 px height.
+
+To start every session in one, set `theme` in the project's Session Properties to `ectobox-light` or `ectobox-dark`.
+To let users switch, bind a Dropdown's or Segmented Control's `value` both ways to `session.props.theme`.
+
 ## Muted text
 
 Every control's quieter words (hints, captions, counts, empty text) use `--ecto-muted` when the theme sets it, and

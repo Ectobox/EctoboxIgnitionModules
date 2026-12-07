@@ -85,7 +85,7 @@ A tab's own settings:
 | Property | Choices |
 |---|---|
 | `look` | `underline` (default): a line under the open tab. `pill`: the open tab in a rounded fill. `boxed`: folder tabs joined to their contents. |
-| `appearance` | `soft` (default): the open pill or box is a tint of the colour. `solid`: filled with the colour and white text, counts in white. An underline is solid either way. |
+| `appearance` | `soft` (default): the open pill or box is a tint of the colour. `solid`: filled with the colour and white text, counts in white (near-black on a light colour such as yellow). An underline is solid either way. |
 | `placement` | `top` (default), `bottom`, `left`, `right`, or `none` (no strip: Back and Next, or a stepper, set `current`). |
 | `size` | `small` 33 px, `medium` 40 (default), `large` 49, `touch` 56 for panel screens and gloves. |
 | `sizing` | `fit` (default): each tab as wide as its label. `fill`: the tabs share the width equally. `fixed`: every tab `tabWidth` wide, a long label ending in "…" with the whole label as its tooltip. |

@@ -101,7 +101,7 @@ Items in the Segmented Control, Chips, Tabs and Stepper take a badge of their ow
 | `icon` | label: an icon before the text. icon: the icon the count sits on. A Lucide or any Ignition icon. |
 | `mark` | kind icon: `count` (default) or `dot`: a dot in the tone on the icon's corner (a bell with something new). The dot shows unless `count` is bound and says 0; `pulse` makes it breathe. |
 | `tone` | `neutral` (default), `accent` (the theme's), `good`, `warning`, `bad`, `info`, `violet`, `teal`. |
-| `color` | A colour of your own instead of `tone`. On solid, the text is white or dark, whichever reads better on it. |
+| `color` | A colour of your own instead of `tone`. On solid, the text is white, or near-black on a light colour (yellow, amber, light green, light grey). |
 | `appearance` | `soft` (default): a tint with text in a deeper shade. `solid`: filled. `outline`: a line in the colour. |
 | `shape` | `pill` (default), `rounded` or `square`. |
 | `size` | `small` 16 px, `medium` 21 (default), `large` 24, `touch` 32. A dot's words are 12, 14, 16 and 18 px. With kind icon, the icon is 20, 24, 32 or 40 px and its count 16 px (small, medium) or 21 (large, touch). |
