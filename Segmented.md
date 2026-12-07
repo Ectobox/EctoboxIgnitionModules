@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Segmented Control.
 
+Component type: `ectobox.input.segmented`.
+
 One choice from a few, all in view, with a thumb that slides to the one picked. Use it where a dropdown would hide two
 to six options a user should see at once: a report's period, a machine's mode, how to view a table.
 

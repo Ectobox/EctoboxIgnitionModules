@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Callout.
 
+Component type: `ectobox.display.callout`.
+
 A message inside the page, in a tone: what is wrong, what is fine, and what to do about it. "This PO is already fully
 fulfilled", "Line 4 is over 1% rejects", "Receipt saved".
 

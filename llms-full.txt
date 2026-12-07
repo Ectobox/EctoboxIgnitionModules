@@ -1569,6 +1569,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Breadcrumb.m
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Breadcrumb.
 
+Component type: `ectobox.navigation.breadcrumb`.
+
 Pick an asset by its place in the plant. The Breadcrumb shows where you are — Site › Area › Line › Machine — and
 every part of it does something:
 
@@ -1755,6 +1757,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/ProcessMap.m
 # Process Map
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Process Map.
+
+Component type: `ectobox.process.map`.
 
 Belts and pipes, silos, bins, tanks, pumps, valves, instruments, machines and buildings with their live states, drawn
 by **how they connect** rather than where they sit. Each item builds on another: it starts at that item's end, its start, or part way along it, then goes a
@@ -2039,6 +2043,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Ribbon.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Ribbon.
 
+Component type: `ectobox.input.ribbon`.
+
 An Office-style command bar for Perspective: tabs of grouped commands, drawn with [Lucide](https://lucide.dev) icons,
 that shrink to fit any screen. You write the commands as a list; the ribbon lays them out, and as it narrows each group
 steps down (large buttons, then small ones with names, then icons, then one button), so every command stays reachable
@@ -2239,6 +2245,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/SpeedDial.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Speed Dial.
 
+Component type: `ectobox.input.speeddial`.
+
 One round button that opens into a handful of actions. The items fly out on springs in a line, an arc or a ring,
 lean toward the pointer as it comes near, and squash when pressed: a control people press for fun.
 
@@ -2382,6 +2390,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Tabs.md
 # Tabs
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Tabs.
+
+Component type: `ectobox.layout.tabs`.
 
 A container that shows its contents one tab at a time. Every tab's components sit in the same view, so a component on
 one tab binds straight to a component on another: no message handlers or session properties to carry what was picked
@@ -2538,6 +2548,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Stepper.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Stepper.
 
+Component type: `ectobox.navigation.stepper`.
+
 The steps of a task: where the user is, what is done and what has a problem. A tick replaces a done step's number, the
 line to the next step fills, and a step with a problem shows it in red or amber.
 
@@ -2662,6 +2674,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Segmented.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Segmented Control.
 
+Component type: `ectobox.input.segmented`.
+
 One choice from a few, all in view, with a thumb that slides to the one picked. Use it where a dropdown would hide two
 to six options a user should see at once: a report's period, a machine's mode, how to view a table.
 
@@ -2766,6 +2780,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Chips.md
 # Chips
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Chips.
+
+Component type: `ectobox.input.chips`.
 
 Small labelled chips in one of four modes: pick one, tick several, type your own list, or show a status. The same
 control is a filter over a list, the recipients of a report, the order rows are grouped in, or how each pasted header
@@ -2889,6 +2905,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/SearchSelect
 # Search Select
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Search Select.
+
+Component type: `ectobox.input.searchselect`.
 
 A search box that picks one value from a list. Type a few letters of anything on the row, or scan a barcode, and pick
 one. The same control picks the work order a line runs next, codes a stop, puts material in a storage location, or
@@ -3038,6 +3056,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Dropdown.md
 # Dropdown
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Dropdown.
+
+Component type: `ectobox.input.dropdown`.
 
 Pick from a list. By default there is no typing: open the list, or press a letter and the box jumps to the row it
 starts, as a computer's own lists do. Set `mode` to `combo` and the box takes typing to filter. The same control picks
@@ -3205,6 +3225,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Button.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Button.
 
+Component type: `ectobox.input.button`.
+
 A button that does more than click. Hold it to confirm, click it twice to confirm, toggle it, jog a conveyor while it is
 held, fire it once, and watch the work happen in the button itself: a spinner, a line that runs around the border, a
 percentage, then a tick or a cross.
@@ -3317,6 +3339,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/TextField.md
 # Text Field
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Text Field and [Number](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Number.md).
+
+Component type: `ectobox.input.textfield`.
 
 A text box that asks for input the way .NET's MaskedTextBox did: a phone number, an SSN, a ZIP or a lot code typed
 into its places, checked as you go, and sent only when you mean it. A floating label, helper words and a message line
@@ -3478,6 +3502,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Number.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Number and [Text Field](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/TextField.md).
 
+Component type: `ectobox.input.number`.
+
 A number box for a setpoint, a speed or a count, built so nothing reaches the PLC until you mean it. Its unit beside
 it, hard limits that are never sent past, soft limits that ask first, steppers big enough for a glove, and busy, then a
 tick or a cross, while your script writes it.
@@ -3573,6 +3599,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Slider.md
 # Slider
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Slider.
+
+Component type: `ectobox.input.slider`.
 
 A value on a scale, for a plant floor: a setpoint that is sent when you let go (not at every pixel), limits it can't
 pass, a soft limit that asks before sending, the actual value beside the setpoint, and an operator lock so a brush of a
@@ -3687,6 +3715,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Callout.md
 # Callout
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Callout.
+
+Component type: `ectobox.display.callout`.
 
 A message inside the page, in a tone: what is wrong, what is fine, and what to do about it. "This PO is already fully
 fulfilled", "Line 4 is over 1% rejects", "Receipt saved".
@@ -3815,6 +3845,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/SideNavigati
 # Side Navigation
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Side Navigation.
+
+Component types: `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`.
 
 An app's menu down the left of the page that fits the screen: full, a rail of icons, or hidden behind a hamburger.
 
@@ -3996,6 +4028,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Chat.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Chat.
 
+Component type: `ectobox.input.chat`.
+
 A conversation on a screen: an operator calling maintenance from the line, a supervisor answering from the office, a
 ticket's history. Chat shows the messages you bind to it and tells your script when someone sends one. Where the
 messages live (a table, a tag, a message handler) is yours to choose.
@@ -4138,6 +4172,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Upload.md
 # Upload
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Upload.
+
+Component type: `ectobox.input.upload`.
 
 Files from a person to the gateway: a supplier's parts list, a lab's recipe sheet, photos of a fault from a tablet.
 Upload checks a file before a byte is sent, checks it again by its content when it arrives, and then does one of three
@@ -4304,6 +4340,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/HelpRequests
 # Help Requests
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Help Requests.
+
+Component types: `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`.
 
 An andon for Perspective: a station asks for help (a machine problem, material, quality), the right team is told, they
 take it, talk to the station and close it, and if nobody takes it in time it escalates up a chain. Three controls and a
@@ -4535,6 +4573,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/StatCard.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Stat Card.
 
+Component type: `ectobox.display.statcard`.
+
 One number that matters, with what it is, what it means and which way it is going: good parts in the last 24 hours,
 the reject rate, materials below minimum.
 
@@ -4642,6 +4682,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Badge.md
 # Badge
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Badge.
+
+Component type: `ectobox.display.badge`.
 
 A small status label or count, or a status dot: NEW, CHANGED, Paused, 12, 99+, or a green dot beside "Running".
 
@@ -4776,6 +4818,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Avatar.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Avatar.
 
+Component type: `ectobox.display.avatar`.
+
 A person as a circle: their picture, or initials from their name in their own colour. Or a machine, a line or a site
 as a rounded tile with an icon.
 
@@ -4887,6 +4931,8 @@ each beside exactly how it is built:
 Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Alerts.md
 
 # Ectobox Alerts
+
+Component type: `ectobox.display.alert-host` (put one on each page that shows alerts).
 
 Script-invoked, **session-global UI for Ignition 8.3 Perspective** — the pieces Perspective doesn't
 give you out of the box. One module, one drop-once component, three controls you fire from any
@@ -6437,6 +6483,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/DragList.md
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Drag List.
 
+Component type: `ectobox.layout.draglist`.
+
 A sortable Perspective list-view component for Ignition 8.3. Like the built-in **Flex Repeater**, you point it at a view and pass an `instances` array to render one view per row — except in Drag List the user can drag rows to reorder them at runtime, and the new order is reported back to your scripts.
 
 ## Install
@@ -6644,6 +6692,8 @@ Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/DropdownButt
 # Dropdown Button
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Dropdown Button.
+
+Component type: `ectobox.input.dropdownbutton`.
 
 A Bootstrap-style dropdown button for Ignition 8.3 Perspective. A single trigger button (a horizontal ellipsis by default) opens a popup menu of configurable items — ideal for a per-row "more actions" button in a table or grid, where Perspective has no good built-in answer.
 

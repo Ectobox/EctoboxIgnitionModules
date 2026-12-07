@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Speed Dial.
 
+Component type: `ectobox.input.speeddial`.
+
 One round button that opens into a handful of actions. The items fly out on springs in a line, an arc or a ring,
 lean toward the pointer as it comes near, and squash when pressed: a control people press for fun.
 

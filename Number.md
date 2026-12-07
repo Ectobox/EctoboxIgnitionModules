@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Number and [Text Field](TextField.md).
 
+Component type: `ectobox.input.number`.
+
 A number box for a setpoint, a speed or a count, built so nothing reaches the PLC until you mean it. Its unit beside
 it, hard limits that are never sent past, soft limits that ask first, steppers big enough for a glove, and busy, then a
 tick or a cross, while your script writes it.

@@ -1,5 +1,7 @@
 # Ectobox Alerts
 
+Component type: `ectobox.display.alert-host` (put one on each page that shows alerts).
+
 Script-invoked, **session-global UI for Ignition 8.3 Perspective** — the pieces Perspective doesn't
 give you out of the box. One module, one drop-once component, three controls you fire from any
 script (component event, binding, tag event, or gateway script):

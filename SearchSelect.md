@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Search Select.
 
+Component type: `ectobox.input.searchselect`.
+
 A search box that picks one value from a list. Type a few letters of anything on the row, or scan a barcode, and pick
 one. The same control picks the work order a line runs next, codes a stop, puts material in a storage location, or
 traces a finished part by its serial number among hundreds of thousands.

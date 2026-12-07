@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Tabs.
 
+Component type: `ectobox.layout.tabs`.
+
 A container that shows its contents one tab at a time. Every tab's components sit in the same view, so a component on
 one tab binds straight to a component on another: no message handlers or session properties to carry what was picked
 on the first tab to the third.

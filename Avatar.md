@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Avatar.
 
+Component type: `ectobox.display.avatar`.
+
 A person as a circle: their picture, or initials from their name in their own colour. Or a machine, a line or a site
 as a rounded tile with an icon.
 

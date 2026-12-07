@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Dropdown.
 
+Component type: `ectobox.input.dropdown`.
+
 Pick from a list. By default there is no typing: open the list, or press a letter and the box jumps to the row it
 starts, as a computer's own lists do. Set `mode` to `combo` and the box takes typing to filter. The same control picks
 the line that takes the next order, a process and then its step, a downtime reason, one work order among hundreds, or

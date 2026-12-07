@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Stat Card.
 
+Component type: `ectobox.display.statcard`.
+
 One number that matters, with what it is, what it means and which way it is going: good parts in the last 24 hours,
 the reject rate, materials below minimum.
 

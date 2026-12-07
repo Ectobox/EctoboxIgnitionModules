@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Breadcrumb.
 
+Component type: `ectobox.navigation.breadcrumb`.
+
 Pick an asset by its place in the plant. The Breadcrumb shows where you are — Site › Area › Line › Machine — and
 every part of it does something:
 

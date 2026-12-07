@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Ribbon.
 
+Component type: `ectobox.input.ribbon`.
+
 An Office-style command bar for Perspective: tabs of grouped commands, drawn with [Lucide](https://lucide.dev) icons,
 that shrink to fit any screen. You write the commands as a list; the ribbon lays them out, and as it narrows each group
 steps down (large buttons, then small ones with names, then icons, then one button), so every command stays reachable

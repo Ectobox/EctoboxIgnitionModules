@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Button.
 
+Component type: `ectobox.input.button`.
+
 A button that does more than click. Hold it to confirm, click it twice to confirm, toggle it, jog a conveyor while it is
 held, fire it once, and watch the work happen in the button itself: a spinner, a line that runs around the border, a
 percentage, then a tick or a cross.

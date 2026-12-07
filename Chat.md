@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Chat.
 
+Component type: `ectobox.input.chat`.
+
 A conversation on a screen: an operator calling maintenance from the line, a supervisor answering from the office, a
 ticket's history. Chat shows the messages you bind to it and tells your script when someone sends one. Where the
 messages live (a table, a tag, a message handler) is yours to choose.

@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Stepper.
 
+Component type: `ectobox.navigation.stepper`.
+
 The steps of a task: where the user is, what is done and what has a problem. A tick replaces a done step's number, the
 line to the next step fills, and a step with a problem shows it in red or amber.
 

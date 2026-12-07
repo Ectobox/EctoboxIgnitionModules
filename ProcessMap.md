@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Process Map.
 
+Component type: `ectobox.process.map`.
+
 Belts and pipes, silos, bins, tanks, pumps, valves, instruments, machines and buildings with their live states, drawn
 by **how they connect** rather than where they sit. Each item builds on another: it starts at that item's end, its start, or part way along it, then goes a
 direction for a length. So:

@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Help Requests.
 
+Component types: `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`.
+
 An andon for Perspective: a station asks for help (a machine problem, material, quality), the right team is told, they
 take it, talk to the station and close it, and if nobody takes it in time it escalates up a chain. Three controls and a
 small gateway service:

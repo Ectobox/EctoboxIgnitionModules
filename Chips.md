@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Chips.
 
+Component type: `ectobox.input.chips`.
+
 Small labelled chips in one of four modes: pick one, tick several, type your own list, or show a status. The same
 control is a filter over a list, the recipients of a report, the order rows are grouped in, or how each pasted header
 was matched.

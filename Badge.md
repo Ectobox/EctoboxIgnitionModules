@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes the Badge.
 
+Component type: `ectobox.display.badge`.
+
 A small status label or count, or a status dot: NEW, CHANGED, Paused, 12, 99+, or a green dot beside "Running".
 
 - **label** says a word or two, with an icon if you like: what changed in a catalog, the state of an order.

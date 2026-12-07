@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Upload.
 
+Component type: `ectobox.input.upload`.
+
 Files from a person to the gateway: a supplier's parts list, a lab's recipe sheet, photos of a fault from a tablet.
 Upload checks a file before a byte is sent, checks it again by its content when it arrives, and then does one of three
 things with it:

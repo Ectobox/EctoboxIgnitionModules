@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Text Field and [Number](Number.md).
 
+Component type: `ectobox.input.textfield`.
+
 A text box that asks for input the way .NET's MaskedTextBox did: a phone number, an SSN, a ZIP or a lot code typed
 into its places, checked as you go, and sent only when you mean it. A floating label, helper words and a message line
 under it, icons and add-ons at either end, a button or a select joined on, and the gateway asked while you type.

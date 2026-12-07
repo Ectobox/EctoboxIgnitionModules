@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Side Navigation.
 
+Component types: `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`.
+
 An app's menu down the left of the page that fits the screen: full, a rail of icons, or hidden behind a hamburger.
 
 - **Fits the screen by itself.** Under 1100 px of window it becomes a rail of icons, under 768 it hides behind a

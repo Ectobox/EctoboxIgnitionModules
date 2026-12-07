@@ -2,6 +2,8 @@
 
 **⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes Slider.
 
+Component type: `ectobox.input.slider`.
+
 A value on a scale, for a plant floor: a setpoint that is sent when you let go (not at every pixel), limits it can't
 pass, a soft limit that asks before sending, the actual value beside the setpoint, and an operator lock so a brush of a
 sleeve changes nothing. One thumb, two (a range) or more (alarm limits); across or upright; any colour.
