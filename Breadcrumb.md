@@ -113,7 +113,7 @@ has changed:
 | `event.level` | How deep it is: 0 = a top-level asset (−1 = home). |
 | `event.path` | The values from the top down to it. |
 | `event.row` | Its row of data (hierarchy), its tag details (tags) or its item (items). |
-| `event.how` | `crumb`, `sibling`, `child`, `home` or `keyboard`. |
+| `event.how` | `crumb`, `sibling`, `child`, `cascade` (from a menu opened beside another, see below), `home` or `keyboard`. |
 
 Beyond that, `navigate.mode`:
 
@@ -125,6 +125,28 @@ Beyond that, `navigate.mode`:
 
 `trail` is written by the breadcrumb: the crumbs it shows, top first (`{value, label, level}`). Bind from it — a page
 title, a "You are here" line.
+
+## Cascading menus: anywhere in two clicks
+
+Set `menus.cascade` to true and a menu goes further than one level. Rest the pointer on an entry that has levels below
+it (marked ›) and its own menu opens beside it; rest on one of those and the next opens, and so on. Click the asset you
+want, at any depth. From Line 3's Capper to Line 7's Labeler's glue station is then two clicks — open the separator
+before Line 3, click Glue station — instead of a click to open and a click to pick at every level.
+
+- A menu opens 150 ms after the pointer comes to rest on its entry, so passing over entries doesn't open them all.
+- Heading for an open menu across other entries keeps it: the pointer moving toward it on a diagonal doesn't swap it for
+  the entry it crosses on the way.
+- A menu opens to the right of the one before it, or to the left at the window's edge, its first entry level with the
+  entry it came from.
+- **Keys:** → opens the highlighted entry's menu and moves into it, ← closes it, Enter picks, Escape goes back one menu.
+- **Phones and touch screens** (nothing hovers): tap › to step into an entry in the same menu, with a row at the top to
+  step back; tap the entry's name to pick it.
+- **Tags:** an entry's levels are browsed when the pointer rests on it, so a plant of thousands of machines costs only
+  what is opened.
+
+`onNavigate` reports a pick made this way with `how` = `cascade`, and `path` holds every asset from the top down to it,
+the ones the pointer went through included. It works with a hierarchy or tags source; an items trail has no levels
+below its menus.
 
 ## Fitting the space
 
@@ -167,6 +189,7 @@ The breadcrumb is a `nav` landmark ("Breadcrumb") with the current crumb marked 
 | ↑ / Home / End | In a menu: the previous, first and last entry (disabled entries are skipped). |
 | Typing | In a menu: narrow it (Backspace to undo). |
 | Enter | In a menu: choose. Escape closes it and returns to the separator. |
+| → / ← | With `menus.cascade`: open the highlighted entry's menu beside this one, and close it again. |
 
 ## When something is wrong
 
