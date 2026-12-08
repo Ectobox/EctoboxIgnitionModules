@@ -476,8 +476,9 @@ Notes      priority 6   folds first          (or placement: panel, so it is neve
 
 - **Opening a row.** Once anything folds, the first column shows a chevron: click it, or press Ctrl+Enter, to show the
   folded fields under the row, label over value, as many across as fit. Each field is as wide as its values need on
-  one line (a date and time takes two fields' room rather than wrapping); a column that wraps (`display.wrap`) takes
-  a whole line, up to 10 lines, the rest in its tooltip.
+  one line (a date and time takes two fields' room rather than wrapping). A column that wraps (`display.wrap`) comes
+  after the other fields and takes the rest of the last line when that is at least as wide as its column, otherwise a
+  whole line of its own; it shows up to 10 lines, the rest in its tooltip.
 - **"+N" in the first header** says how many columns folded and names them in its tooltip. Click it to open or close
   every row. With `detail.single` it only says what folded.
 - **Editing.** An editable folded field is edited in the panel: click it (or Tab to it and press Enter), type, then
