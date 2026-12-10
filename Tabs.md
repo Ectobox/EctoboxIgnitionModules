@@ -51,7 +51,7 @@ another tab, change its `tabId`.
 ```
 
 A tab needs only an `id` and a `label`. `icon` takes any icon path (`lucide/…`, `material/…`); `badge` a number or a
-short word, and is made to be bound to a count; `badgeTone` gives that count its own colour (`bad` for critical orders,
+short word, and is made to be bound to a count (0 shows nothing, over 99 shows 99+); `badgeTone` gives that count its own colour (`bad` for critical orders,
 `warning` for below minimum; empty uses the tabs' colour); `tooltip` shows when the pointer rests on it.
 
 ### Tabs that talk to each other

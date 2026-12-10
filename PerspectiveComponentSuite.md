@@ -20,6 +20,7 @@ restart, instead of eight.
 | **Text Field** | Masked input as .NET's MaskedTextBox did it (phone, SSN, ZIP, lot codes), checks with messages under the box, a floating label, icons and add-ons at either end, a Look up button or a select joined on, scans, the gateway asked as you type; sent on Enter or leaving, Esc puts it back. | [TextField.md](TextField.md) |
 | **Number** | A setpoint box: its unit beside it, hard limits never sent past, soft limits that ask first, steppers big enough for a glove, busy then a tick or a cross while your script writes it. | [Number.md](Number.md) |
 | **Slider** | A value on a scale, sent when you let go: limits the thumb can't pass (shaded), soft limits that ask first, the actual value beside the setpoint, an operator lock; one thumb, a range or alarm limits LL to HH; named stops, hours or a log scale; ticks, tooltips, - and + and a value box; across or upright, any colour. | [Slider.md](Slider.md) |
+| **List Box** | A list to pick from that stays open: one row or many, with search, group headings that stay at the top, Select all and a limit; rows with an icon, a second line and a status at the right; or two linked lists, available and chosen, whose rows fly across, the chosen side in the order added, A to Z or by hand; tint, solid or mark looks, 10,000 rows smooth. | [ListBox.md](ListBox.md) |
 | **Callout** | A message inside the page in a tone (info, good, warning, bad, neutral): an icon, a title and text with **bold** and `code`, actions that fire onAction, and an × that closes it (dismissed binds both ways). Soft, outline or edge, four sizes. | [Callout.md](Callout.md) |
 | **Side Navigation** | An app's menu down the left that fits the screen: full, a rail of icons, or hidden behind your hamburger, by the window's width or the user's choice. Opens pages by URL and follows the URL for the current item; counts, number keys 1 to 9, sections and sub-items; a search, folding sections and a rail by section for menus with dozens of pages; built for a shell page. | [SideNavigation.md](SideNavigation.md) |
 | **Stat Card** | One number that matters: a label, the number in its tone, a unit, a caption and an icon; the change against a previous value, green or red by which way is good; a sparkline; counts to a new value; clickable to filter a table. | [StatCard.md](StatCard.md) |
@@ -61,6 +62,13 @@ Perspective's `--neutral-60` when it doesn't. A theme whose grey is too faint fo
 
 To change one control only, set its own token (`--ecto-grid-muted`, `--ecto-tb-muted` and the rest) on its style or a style class.
 
+## Icons
+
+Every control that takes an icon takes `lucide/<name>` (the whole Lucide set, built in), any Ignition icon library
+(`material/save`) or a picture's URL. Ignition's `material` library is an older Material set: newer names such as
+`checklist` or `restart_alt` aren't in it. Pick the icon in the Designer's icon picker, or use `lucide/...`. A name a
+library doesn't have leaves only that icon blank, and the browser's console names it; the control keeps working.
+
 ## Install
 
 1. Download **`Ectobox-Perspective-Component-Suite-8.3.modl`** from the
@@ -101,7 +109,7 @@ need no changes.
   the Modules page.
 - **Saved Datagrid layouts carry over.** Each user's column layout is kept in the gateway's internal database, and the
   suite reads it from the same place.
-- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 29 controls.` instead of each
+- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 30 controls.` instead of each
   control's own startup lines. If one control ever fails to start, the line names it and the others still run.
 - **Pages reload once.** As after any module change, open Perspective sessions reconnect after the restart and pick up
   the new module.

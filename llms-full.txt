@@ -1,12 +1,12 @@
 # Ectobox Ignition Modules
 
-> Free modules for Inductive Automation's Ignition 8.3 by Ectobox: the Ectobox Perspective Component Suite (Datagrid with Pivot Grid, Breadcrumb, Process Map, Ribbon, Speed Dial, Tabs, Stepper, Segmented Control, Chips, Search Select, Dropdown, Button, Text Field, Number, Slider, Callout, Stat Card, Side Navigation, Chat, Upload, Help Requests, Badge, Avatar, Alerts, Charts, Diagrams, Drag List, Dropdown Button, Schedule and the Ecto Ignition Library, all in one module), and Designer tools (ScripTide, Theme Editor, Designer Helpers).
+> Free modules for Inductive Automation's Ignition 8.3 by Ectobox: the Ectobox Perspective Component Suite (Datagrid with Pivot Grid, Breadcrumb, Process Map, Ribbon, Speed Dial, Tabs, Stepper, Segmented Control, Chips, Search Select, Dropdown, Button, Text Field, Number, Slider, List Box, Callout, Stat Card, Side Navigation, Chat, Upload, Help Requests, Badge, Avatar, Alerts, Charts, Diagrams, Drag List, Dropdown Button, Schedule and the Ecto Ignition Library, all in one module), and Designer tools (ScripTide, Theme Editor, Designer Helpers).
 
 Key facts:
 
 - The Perspective controls ship as ONE module, the Ectobox Perspective Component Suite (module id `com.ectobox.perspective.suite`, file `Ectobox-Perspective-Component-Suite-8.3.modl`). It replaces the separate Datagrid, Alerts, Charts, Diagrams, Drag List, Dropdown Button, Schedule and Ecto Ignition Library modules; projects need no changes when moving to it.
 - Install: gateway web interface → Modules page → Install or Upgrade a Module, then restart. Uninstall any of the old separate modules on the same page first.
-- Perspective component types: `ectobox.datagrid.grid`, `ectobox.datagrid.pivot`, `ectobox.navigation.breadcrumb`, `ectobox.process.map`, `ectobox.input.ribbon`, `ectobox.input.speeddial`, `ectobox.layout.tabs`, `ectobox.navigation.stepper`, `ectobox.input.segmented`, `ectobox.input.chips`, `ectobox.input.searchselect`, `ectobox.input.dropdown`, `ectobox.input.button`, `ectobox.input.textfield`, `ectobox.input.number`, `ectobox.input.slider`, `ectobox.display.callout`, `ectobox.display.statcard`, `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`, `ectobox.input.chat`, `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`, `ectobox.display.badge`, `ectobox.display.avatar`, `ectobox.display.alert-host`, `ectobox.chart.line|area|column|bar|scatter|bubble|pie|donut|gauge|sparkline|heatmap|control|state-timeline|sankey|mindmap|timeline`, `ectobox.diagram.flow|state|sequence|gantt`, `ectobox.layout.draglist`, `ectobox.input.dropdownbutton`, `ectobox.schedule.timeline`, `ectobox.schedule.drag-source`.
+- Perspective component types: `ectobox.datagrid.grid`, `ectobox.datagrid.pivot`, `ectobox.navigation.breadcrumb`, `ectobox.process.map`, `ectobox.input.ribbon`, `ectobox.input.speeddial`, `ectobox.layout.tabs`, `ectobox.navigation.stepper`, `ectobox.input.segmented`, `ectobox.input.chips`, `ectobox.input.searchselect`, `ectobox.input.dropdown`, `ectobox.input.button`, `ectobox.input.textfield`, `ectobox.input.number`, `ectobox.input.slider`, `ectobox.input.listbox`, `ectobox.display.callout`, `ectobox.display.statcard`, `ectobox.navigation.sidenav`, `ectobox.navigation.sidenav-button`, `ectobox.navigation.sidenav-content`, `ectobox.input.chat`, `ectobox.andon.call`, `ectobox.andon.queue`, `ectobox.andon.board`, `ectobox.display.badge`, `ectobox.display.avatar`, `ectobox.display.alert-host`, `ectobox.chart.line|area|column|bar|scatter|bubble|pie|donut|gauge|sparkline|heatmap|control|state-timeline|sankey|mindmap|timeline`, `ectobox.diagram.flow|state|sequence|gantt`, `ectobox.layout.draglist`, `ectobox.input.dropdownbutton`, `ectobox.schedule.timeline`, `ectobox.schedule.drag-source`.
 - Script functions: `system.ectobox.datagrid.*` (ApplyChanges, ToXlsx, ToCsv, ToPdf, EvaluateFormula), `system.ectobox.alerts.*` (ShowToast, ShowMessageBox, ShowLoading, CloseLoading), `system.ectobox.charts.spc.*`, `system.ectobox.diagrams.*`, `system.ectobox.rate.*` (debounce, throttle, cancel, flush), `system.ectobox.excel.*` (Read, Sheets, Write: .xlsx, .xls and CSV to a Dataset or list of dicts, and Datasets or lists to .xlsx or CSV), `system.ectobox.andon.*` (raiseCall, takeCall, onMyWay, atStation, setEta, resolveCall, cancelCall, addMessage, addPhoto, getCall, getOpenCalls, getCalls, getStatus, routeCall, preparePhoto).
 - Themes: the suite adds the Perspective themes `ectobox-light` and `ectobox-dark` (Inter typeface, Apple blue accent, built on Ignition's light and dark). Set the session's `theme` prop to use one.
 - Everything is free and offered as-is. Questions and bugs: GitHub issues on Ectobox/EctoboxIgnitionModules.
@@ -39,6 +39,7 @@ restart, instead of eight.
 | **Text Field** | Masked input as .NET's MaskedTextBox did it (phone, SSN, ZIP, lot codes), checks with messages under the box, a floating label, icons and add-ons at either end, a Look up button or a select joined on, scans, the gateway asked as you type; sent on Enter or leaving, Esc puts it back. | [TextField.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/TextField.md) |
 | **Number** | A setpoint box: its unit beside it, hard limits never sent past, soft limits that ask first, steppers big enough for a glove, busy then a tick or a cross while your script writes it. | [Number.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Number.md) |
 | **Slider** | A value on a scale, sent when you let go: limits the thumb can't pass (shaded), soft limits that ask first, the actual value beside the setpoint, an operator lock; one thumb, a range or alarm limits LL to HH; named stops, hours or a log scale; ticks, tooltips, - and + and a value box; across or upright, any colour. | [Slider.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Slider.md) |
+| **List Box** | A list to pick from that stays open: one row or many, with search, group headings that stay at the top, Select all and a limit; rows with an icon, a second line and a status at the right; or two linked lists, available and chosen, whose rows fly across, the chosen side in the order added, A to Z or by hand; tint, solid or mark looks, 10,000 rows smooth. | [ListBox.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/ListBox.md) |
 | **Callout** | A message inside the page in a tone (info, good, warning, bad, neutral): an icon, a title and text with **bold** and `code`, actions that fire onAction, and an × that closes it (dismissed binds both ways). Soft, outline or edge, four sizes. | [Callout.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Callout.md) |
 | **Side Navigation** | An app's menu down the left that fits the screen: full, a rail of icons, or hidden behind your hamburger, by the window's width or the user's choice. Opens pages by URL and follows the URL for the current item; counts, number keys 1 to 9, sections and sub-items; a search, folding sections and a rail by section for menus with dozens of pages; built for a shell page. | [SideNavigation.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/SideNavigation.md) |
 | **Stat Card** | One number that matters: a label, the number in its tone, a unit, a caption and an icon; the change against a previous value, green or red by which way is good; a sparkline; counts to a new value; clickable to filter a table. | [StatCard.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/StatCard.md) |
@@ -80,6 +81,13 @@ Perspective's `--neutral-60` when it doesn't. A theme whose grey is too faint fo
 
 To change one control only, set its own token (`--ecto-grid-muted`, `--ecto-tb-muted` and the rest) on its style or a style class.
 
+## Icons
+
+Every control that takes an icon takes `lucide/<name>` (the whole Lucide set, built in), any Ignition icon library
+(`material/save`) or a picture's URL. Ignition's `material` library is an older Material set: newer names such as
+`checklist` or `restart_alt` aren't in it. Pick the icon in the Designer's icon picker, or use `lucide/...`. A name a
+library doesn't have leaves only that icon blank, and the browser's console names it; the control keeps working.
+
 ## Install
 
 1. Download **`Ectobox-Perspective-Component-Suite-8.3.modl`** from the
@@ -120,7 +128,7 @@ need no changes.
   the Modules page.
 - **Saved Datagrid layouts carry over.** Each user's column layout is kept in the gateway's internal database, and the
   suite reads it from the same place.
-- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 29 controls.` instead of each
+- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 30 controls.` instead of each
   control's own startup lines. If one control ever fails to start, the line names it and the others still run.
 - **Pages reload once.** As after any module change, open Perspective sessions reconnect after the restart and pick up
   the new module.
@@ -2462,7 +2470,7 @@ another tab, change its `tabId`.
 ```
 
 A tab needs only an `id` and a `label`. `icon` takes any icon path (`lucide/…`, `material/…`); `badge` a number or a
-short word, and is made to be bound to a count; `badgeTone` gives that count its own colour (`bad` for critical orders,
+short word, and is made to be bound to a count (0 shows nothing, over 99 shows 99+); `badgeTone` gives that count its own colour (`bad` for critical orders,
 `warning` for below minimum; empty uses the tabs' colour); `tooltip` shows when the pointer rests on it.
 
 ### Tabs that talk to each other
@@ -2608,7 +2616,7 @@ Ectobox's Perspective controls.
 ```
 
 A step needs only an `id` and a `label`. `description` shows beside a vertical stepper's steps and in the tooltip;
-`icon` shows in the marker with `markers` icon; `badge` takes a count or a short word, and `badgeTone` gives it its own colour (`bad` for a count of problems);
+`icon` shows in the marker with `markers` icon; `badge` takes a count or a short word (0 shows nothing, over 99 shows 99+), and `badgeTone` gives it its own colour (`bad` for a count of problems);
 `caption` is a small line above the label (Optional, or Step 1); `optional` marks it Optional.
 
 ### A wizard
@@ -2737,7 +2745,7 @@ with all of Ectobox's Perspective controls.
 ```
 
 An option needs only a `value`; with no `label` it shows the value. `icon` goes before the label, `badge` (a count or a
-short word) after it, `tooltip` shows on hover, and `disabled` greys it out. `tone` puts a coloured status dot before the
+short word; 0 shows nothing, over 99 shows 99+) after it, `tooltip` shows on hover, and `disabled` greys it out. `tone` puts a coloured status dot before the
 label (Open in good, Fully received in warning), and `badgeTone` gives the count its own colour (a count of critical
 orders in bad, whichever option is picked); both take `neutral`, `accent`, `good`, `warning`, `bad`, `info`, `violet`
 or `teal`. The dot sits on the middle of the label's capitals at every size.
@@ -2846,7 +2854,7 @@ Ectobox's Perspective controls.
 ```
 
 An option needs only a `value`; with no `label` it shows the value. `icon` goes before the label (a Lucide or any
-Ignition icon, or a picture's URL, drawn round), `badge` after it (`badgeTone` gives the count its own colour, e.g. `bad`), and `tooltip` shows on hover. With `mode` choice,
+Ignition icon, or a picture's URL, drawn round), `badge` after it (a count or a short word: 0 shows nothing, over 99 shows 99+; `badgeTone` gives the count its own colour, e.g. `bad`), and `tooltip` shows on hover. With `mode` choice,
 `value` is one value; with filter it is the list of ticked values, in the options' order.
 
 ### The user's own list
@@ -3328,6 +3336,7 @@ as well for anything that moves.
 | Property | What it does |
 |---|---|
 | `text`, `icon`, `iconPosition` | The words, the icon (`lucide/save`, `material/save`...), and where it sits: `left`, `right` or `top`. |
+| `align` | Where the icon and words sit across the button: `center` (default) or `start`, at the left padding, for a column of quiet buttons in a menu. |
 | `label` | What a screen reader says for an icon-only button. |
 | `tone` | `primary`, `secondary`, `success`, `warning`, `danger`, `info`: the theme's colours. |
 | `look` | `solid`, `soft`, `outline`, `quiet`, `link`. |
@@ -3337,7 +3346,7 @@ as well for anything that moves.
 | `hover` | `nudge` (leans toward the pointer), `lift` (also grows and casts a shadow), `none`. |
 | `followSystemMotion` | On: no lean, pulse or press when the computer asks for reduced motion. |
 | `enabled`, `reason` | Off greys it; `reason` says why when it is pointed at. |
-| `badge`, `dot` | A count or a word after the text; a small dot at the top right. |
+| `badge`, `dot` | A count or a word after the text (0 shows nothing, over 99 shows 99+); a small dot at the top right. |
 | `attention` | A ring pulses out until it goes false (Acknowledge). |
 | `href`, `newTab` | Makes it a link: a page of this project (`/orders/42`) or a web address (`http`, `https`, `mailto`, `tel`; a `javascript:` or `data:` link is ignored, so a bound value can't run script). A middle click opens a new tab. A link is always a click. |
 
@@ -3733,6 +3742,132 @@ Each thumb is a Tab stop. Arrows step it (Shift or Page Up/Down a large step); H
 limits; Enter sends a value past a soft limit; Esc puts back what was sent (mid-drag too). Hold Shift while dragging,
 or drag a finger well away from the track, for fine control.
 
+=== ListBox.md ===
+Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/ListBox.md
+
+# List Box
+
+**⬇ [Download the Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl)**, which includes List Box.
+
+Component type: `ectobox.input.listbox`.
+
+A list to pick from that stays open: one row or many, with a search field, groups and Select all. Or two linked lists,
+what is available and what is chosen, with rows that fly across between them.
+
+- **Pick one or many.** A radio or a checkbox on each row; Shift picks a run, Ctrl+A picks everything shown, a letter
+  jumps to a row. Or click as in a file list: a click picks one row, Ctrl adds one, Shift a run.
+- **Rows that say something:** an icon, a second line (Bay 2, Krones Modulfill), and a short value at the right with a
+  status dot (Running, Idle). A disabled row says why when it is pointed at.
+- **Long lists stay easy:** a search field that appears from 12 rows (every word must match), group headings that stay
+  at the top while their rows scroll, and only the rows in sight drawn, so 10,000 rows scroll smoothly.
+- **A limit:** at most so many picks; the rest dim, and one more says so.
+- **Two linked lists** (`layout: dual`): move rows with the arrow buttons, a double-click, Enter or a drag; they fly
+  across and the rows left behind slide up. The chosen side keeps the order they were added, A to Z, or an order set by
+  hand.
+- **Three looks** for a picked row: a light tint with a bar, a solid fill (as a Mac's lists), or only the mark. Three
+  marks: a checkbox, a tick at the right, or none. Four sizes, the largest for gloves and panel PCs.
+
+## Install
+
+List Box comes in the **[Ectobox Perspective Component Suite](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/PerspectiveComponentSuite.md)**, one module with all of
+Ectobox's Perspective controls.
+
+1. Download **`Ectobox-Perspective-Component-Suite-8.3.modl`** from the [latest release](https://github.com/Ectobox/EctoboxIgnitionModules/releases/latest/download/Ectobox-Perspective-Component-Suite-8.3.modl).
+2. In the gateway's web interface, open the **Modules** page → **Install or Upgrade a Module** → pick the file (accept
+   the Ectobox certificate on first install), and restart the gateway when it asks.
+3. Open a project in the Designer. **List Box** appears in the component palette under the **Ectobox** category three
+   times: many, one, and two linked lists.
+
+## Quick start
+
+Put the rows in **`options`**: bind a named query whose columns are named as below, or write them from a script. Bind
+**`value`** both ways, or read it in **`onChange`**.
+
+```json
+{"value": "F1", "label": "Filler 1", "description": "Bay 2 · Krones Modulfill", "icon": "lucide/droplets",
+ "group": "Line 1 · Bottling", "trailing": "Running", "trailingTone": "good"}
+```
+
+| `selection` | `value` holds |
+|---|---|
+| `multiple` (default) | A list of the picked rows' values, in the list's order. `[]` is none. |
+| `single` | The picked row's value, or null. The arrow keys move the choice itself, as a native list does. |
+
+Values that match no row (the options were filtered to one line, say) are kept as they are, after the others, so
+filtering the rows never drops a pick.
+
+```python
+# onChange: value is already set
+if event.reason in ('click', 'toggle', 'range', 'all'):
+	system.tag.writeBlocking(['[default]Line1/Selected'], [system.util.jsonEncode(event.value)])
+```
+
+### Two linked lists
+
+Set **`layout: dual`**. The left side holds what is available, the right what is chosen, and `value` is the chosen
+side's values in their order. Rows move with the arrow buttons between the sides, a double-click, Enter or a drag;
+`max` limits how many may be chosen, and a move takes what fits.
+
+| Property | Set to | What it does |
+|---|---|---|
+| `title`, `chosenTitle` | `Not assigned`, `Can run` | The two headings. |
+| `order` | `added`, `alphabetical`, `manual` | The chosen side's order. `manual`: rows land where they are dropped, and the up and down buttons (or Alt+arrow) move the selected ones. |
+| `motion` | `fly`, `fade`, `none` | How moved rows arrive. Reduced motion in the operating system turns it off (`followSystemMotion`). |
+| `chosenEmptyText` | `Nothing assigned yet` | What the chosen side says while it is empty. |
+
+On a narrow screen the two lists stack, with the buttons between them turned on their side.
+
+### Looks
+
+`look` sets how a picked row shows: `tint` (a light wash of the accent with a bar at its left), `solid` (filled with the
+accent and white words while the list has the focus, grey when it hasn't) or `mark` (only the mark says so, the label
+turns bold). `mark` sets what each row carries: `checkbox`, `tick` (at the right end of a picked row) or `none`.
+
+## Settings
+
+| Property | What it does |
+|---|---|
+| `options` | The rows, in order: `value`, `label` (empty shows the value), `description` (a second line; when any row has one, every row is two lines tall), `icon` and its `tone`, `trailing` (short text at the right) and `trailingTone` (a coloured dot before it; the words stay muted), `group` (a heading the row sits under), `keywords` (hidden words the search finds it by: a list, or one text split by `;`, `,` or `\|`), `disabled` and `reason` (why, when pointed at). |
+| `value` | See Quick start. A binding's change fires no `onChange`. |
+| `layout`, `selection` | `list` or `dual`; `single` or `multiple` (both sides of a dual layout pick several). |
+| `title`, `chosenTitle`, `header` | The headings; `header` off hides the heading line (title, count, Clear). |
+| `noun` | What the rows are, in the plural: the search field says Search 10,000 tags. |
+| `emptyText`, `chosenEmptyText` | What an empty list, and an empty chosen side, say. |
+| `look`, `mark` | `tint`, `solid`, `mark`; `checkbox`, `tick`, `none`. |
+| `click` | `toggles` (each click adds or drops a row) or `files` (a click picks only that row, Ctrl adds or drops one, Shift a run). |
+| `search` | `auto` (a field from 12 rows), `always`, `never`. Without a field, a letter jumps to the row it starts. Every word typed must appear in the label, the second line, the group or a keyword. `highlight` marks the matched words. |
+| `groups` | Group headings with their counts, staying at the top while their rows scroll. Off: one flat list. |
+| `selectAll` | A Select all row with how many it would pick; while searching it picks only the rows shown. Hidden in a list with `max`. |
+| `max` | At most this many picks (0: no limit). A line under the list says Pick up to 3; at the limit the other boxes dim and one more pick shakes the line. |
+| `order`, `motion`, `followSystemMotion` | Dual: see Two linked lists. |
+| `size` | Row height: `small` 28 px, `medium` 32, `large` 38, `touch` 48 (two-line rows 40, 46, 52, 62). |
+| `monospace` | Labels in a fixed-width font, for codes and tag paths that line up. |
+| `enabled` | Off: greyed; it scrolls and searches but nothing can be picked or moved. |
+
+## Events
+
+| Event | When | Payload |
+|---|---|---|
+| `onChange` | The person changed `value` (not a binding) | `value`, `previous`, `reason` (`click`, `toggle`, `range`, `key`, `type`, `all`, `none`, `clear`; dual: `assign`, `assignAll`, `remove`, `removeAll`, `drag`, `reorder`), `moved` (the values that changed or moved), `at` (dual with manual order: where they landed) |
+| `onActivate` | A double-click on a row, or Enter with rows picked (layout list): open the machine, start the recipe | `value`, `values` |
+
+## Keyboard
+
+The list is one Tab stop. Up and Down move (Home, End, Page Up and Page Down too), Space picks or drops the row, Shift
+with an arrow picks a run, Ctrl+A picks every row shown, a letter jumps to the row it starts (or types into the search
+field), Escape clears the search, Enter fires `onActivate` (in a dual layout it moves the picked rows across). With
+`selection: single` the arrows move the choice itself. With `order: manual`, Alt+Up and Alt+Down move the picked rows.
+
+## See it working
+
+Every example runs live on the [Public Demo Server](https://proveit.ectobox.com/data/perspective/client/ModuleDemos/listbox),
+each beside exactly how it is built:
+
+| Page | Shows |
+|---|---|
+| Playground | Every look, mark, click style, size, order and motion on four lists: machines grouped by line, a one-choice recipe list, two linked lists, and 10,000 tags. |
+| Examples | A pick with a limit of three, two linked lists ordered by hand, and onActivate starting a recipe. |
+
 === Callout.md ===
 Source: https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Callout.md
 
@@ -3977,11 +4112,51 @@ Give items `keywords` for the words people type that aren't in the label:
 A page opened from a bookmark or a link, forty rows down, shows in the middle of the menu: the menu scrolls to the
 current page whenever it is out of view.
 
+## A menu built at run time
+
+Many apps build `items` from a database when the page opens: the pages a site has, in the order an administrator set.
+These settings let such a menu do everything a hand-written one does, without bindings on single items:
+
+| Setting | What it does |
+|---|---|
+| `badgeTag` | A tag whose value is the item's count, with its provider: `[default]Receiving/ReceiptsWaiting`. The gateway follows the tag while the item is shown, with the user's tag security and no polling, and the count updates as the tag changes. Same rules as `badge` (over 99 is 99+, 0 shows nothing); a value that isn't good shows none. A `badge` given on the item wins, a 0 included, so leave `badge` empty on rows that use a tag. On items, sub-items and footer buttons. |
+| `roles` | Who sees a row: users with one of these roles (case ignored; a list, or comma text as a database column holds it). Empty: everyone. On a heading, every page under it also needs one of the heading's roles. A hidden row is gone, never greyed: search, number keys and counts leave it out, and its tag isn't followed. On items, headings, sub-items, footer buttons and `user.menu` entries. |
+| `asRoles`, `roleView` | Show the menu as users with these roles see it, for a menu editor's preview. `roleView` says whose roles decide: `user` (the default): the signed-in user's, or `asRoles` when it lists any; `asRoles`: exactly `asRoles`, so `[]` is a user with no roles; `all`: roles are ignored and every row shows. |
+| `href` | Open an address instead of a page of this project: another project's page (`/data/perspective/client/Operations/WorkOrders`) or a web page. Only http(s), mailto, tel and paths. `path`, if given too, still decides when the item is current. |
+| `alsoCurrentFor` | Other pages that belong to the item and show it as current, as its `path` does (and pages under them): `["/CreateEditWorkOrder"]` for Work orders. `currentItem` then gives your title on those pages too. |
+
+```json
+{"heading": "Receiving", "roles": ["Warehouse", "Supervisor"]},
+{"id": "receive", "label": "Receive", "icon": "lucide/package", "path": "/app/receive", "view": "App/Receive",
+ "badgeTag": "[default]Receiving/ReceiptsWaiting", "badgeTone": "warning", "roles": ["Warehouse"]},
+{"id": "wo", "label": "Work orders", "icon": "lucide/clipboard-list",
+ "href": "/data/perspective/client/Operations/WorkOrdersHome"}
+```
+
+**`roles` is not security.** It only shortens the menu: every row, hidden or not, still reaches the browser, and a user
+can still type a page's URL. The page itself must check the user's roles. If the page names themselves are sensitive,
+filter the rows in the binding instead.
+
+**Every item that opens a page is a real link,** so a middle click, Ctrl+click or the browser's Open in new tab opens
+it in a new tab. A plain click stays in the app.
+
+**A user menu for shared terminals:** `user.menu` lists entries (Switch user, Sign out) shown beside the user, in the
+expanded menu, the rail or the menu open over the page; a pick fires `onAction` with the entry's id. Each entry's
+`tone` colours its icon, never its words.
+
+```python
+# onAction
+if event.id == 'switch':
+	system.perspective.login(forceAuth=True)
+elif event.id == 'signout':
+	system.perspective.logout()
+```
+
 ## Settings
 
 | Property | What it does |
 |---|---|
-| `items` | The menu, top to bottom. A row with `heading` (and no id) is a section heading. An item has `id` (empty: its label), `label`, `icon`, `badge` (a count: over 99 shows 99+, 0 none), `badgeTone`, `shortcut` (1 to 9), `path`, `view` and `params` (what Side Navigation Content shows), `keywords` (more words the search finds it by), `disabled` and `children` (one level of sub-items). A heading row's `icon` stands for its section in the rail. Ids are made unique: the first keeps its id, a repeated sub-item's becomes its parent's id, a slash and its label (`quality/Overview` for a second Overview under the `quality` item), and any other repeat takes a number (`Overview (2)`). |
+| `items` | The menu, top to bottom. A row with `heading` (and no id) is a section heading. An item has `id` (empty: its label), `label`, `icon`, `badge` (a count: over 99 shows 99+, 0 none), `badgeTone`, `badgeTag`, `shortcut` (1 to 9), `path`, `href`, `alsoCurrentFor`, `view` and `params` (what Side Navigation Content shows), `keywords` (more words the search finds it by), `roles`, `disabled` and `children` (one level of sub-items). See A menu built at run time. A heading row's `icon` stands for its section in the rail. Ids are made unique: the first keeps its id, a repeated sub-item's becomes its parent's id, a slash and its label (`quality/Overview` for a second Overview under the `quality` item), and any other repeat takes a number (`Overview (2)`). |
 | `current` | The current item's id. Empty (the default) follows the URL: the item whose path is the longest match, so `/app/orders/41` keeps Work orders current. |
 | `currentItem` | Written by the menu: the current item's `id`, `label`, `path` and `view`. |
 | `mode` | `auto` (default): by the window's width. `expanded`, `rail` or `hidden`: always that. |
@@ -3991,13 +4166,13 @@ current page whenever it is out of view.
 | `open` | While hidden: true shows the menu over the page (`hiddenStyle` over) or beside it (`push`). The Button sets it. |
 | `railBelow`, `hiddenBelow` | The window widths for auto: 1100 and 768 px. |
 | `expandedWidth` | The expanded menu's width, 248 px by default (plus its 1 px border). The rail is 52, 56 or 64 px by density. |
-| `brand` | `name`, `logo` (an icon in a square of the menu's tone, or an image URL) and `site` (a short code in a chip). |
+| `brand` | `name`, `logo` (an icon in a square of the menu's tone, or an image URL, drawn at the row's height in its own shape: a tall or wide logo sits next to the name) and `site` (a short code in a chip). |
 | `allowHide` | The chevron beside the brand, and a click on the brand, hide the menu on any screen. On by default. Offered only while a Side Navigation Button on the page can bring the menu back; a remembered hidden choice with no Button on the page is forgotten and the menu shown. |
 | `environment` | A switcher saying which plant or system this is (`onAction` id `environment`). |
 | `search`, `searchAfterPick` | `filter`: the search field (see Dozens of pages); after a pick it clears (default) or `keep`s the results. `action`: a Search button that fires `onAction` id `search` (also Ctrl K), for your own search. `off` (default). |
 | `sections`, `stickySections`, `railIcons` | Section headings `fold` (default), `one` open at a time or `fixed`; names stay at the top while scrolling (default); the rail by `items` (default) or `sections`. |
-| `collapseButton`, `footerItems`, `user` | Collapse / Expand at the bottom; your own buttons (`id`, `label`, `icon`, and a `path` to open; `onAction` with their id); who is signed in (`onAction` id `user`). |
-
+| `collapseButton`, `footerItems`, `user` | Collapse / Expand at the bottom; your own buttons (`id`, `label`, `icon`, a `path` to open, a count with `badge`, `badgeTone` or `badgeTag`, and `roles`; `onAction` with their id); who is signed in: `name`, `role`, `initials`, `image`, `tooltip` (the hover text, e.g. every role they hold) and `menu` (entries with `id`, `label`, `icon`, `tone`, `roles`; with no menu a click fires `onAction` id `user`). |
+| `asRoles`, `roleView` | Show the menu as these roles see it (a preview). `roleView`: `user` (default; the signed-in user's roles, or `asRoles` when it lists any), `asRoles` (exactly; `[]` is no roles) or `all` (roles ignored). |
 | `currentStyle` | How the current item shows: `tint` (default), `bar` or `fill`. |
 | `shortcuts` | The number keys: `always` shown (default), shown on `hover`, or `off`. |
 | `railLabels`, `railBadges` | In the rail: a `tooltip` with the label (default) or a `flyout` with the sub-items too; counts as a `dot` (default) or the `count`. |
@@ -4030,8 +4205,8 @@ every icon sits in the same column expanded and in the rail, centred in the rail
 
 | Event | When | Payload |
 |---|---|---|
-| `onNavigate` | The user picked an item (an item with a path has already opened it). Picking the current item again fires nothing and adds no history entry. | `id`, `label`, `path`, `how` (`click`, `key`, `shortcut` or `search`: Enter in the search field) |
-| `onAction` | Search, the environment, the user, or a footer button. | `id` |
+| `onNavigate` | The user picked an item (an item with a path has already opened it; one with an `href` is about to). Picking the current item again fires nothing and adds no history entry. | `id`, `label`, `path`, `href`, `how` (`click`, `key`, `shortcut` or `search`: Enter in the search field) |
+| `onAction` | Search, the environment, the user, an entry of the user's menu, or a footer button. | `id` |
 
 ## See it working
 
@@ -4040,6 +4215,7 @@ each beside exactly how it is built:
 
 | Page | Shows |
 |---|---|
+| A menu built at run time | Counts that follow tags, rows by role and a preview as a role, a link to another page, and a user menu. Press the buttons and watch the counts; switch who you see it as. |
 | The plant app | A whole app built as a shell page: Lines, Work orders, Downtime and Rejects with the plant's counts. Collapse it, hide it, make the window narrow, press Back, reload. |
 | Dozens of pages | The plant app with all 56 of its pages: search as you type, sections that fold, names that stay at the top, a rail with one icon per section under 1100 px. Opens on Calibration, far down the menu. |
 | How it's built | The shell page's three components and its items; the settings behind Dozens of pages; the menu collapsing to icons and hiding behind a hamburger. |
@@ -4927,7 +5103,7 @@ room as the person it hides. Bind `people` to a query or a script's list.
 | `badge`, `max` | A count on the top-right edge; 0 or empty shows none, past `max` (99) it says 99+. The component's box takes in the part that sticks out, so nothing is cut off and the face stays centred in a row. |
 | `showName`, `subtitle` | The name beside the avatar, and a quieter line under it. |
 | `people`, `maxPeople` | A group: each person takes `name`, `text`, `image`, `icon`, `tone`, `status` and `tooltip`; `maxPeople` (4) before "+n". |
-| `tooltip` | Shown on hover and read by screen readers. Empty uses the name (and the status). |
+| `tooltip` | Shown on hover, over the whole avatar (the name and subtitle too, with `showName`). Empty uses the name (and the status). A screen reader always hears the name; the tooltip is extra. |
 | `clickable` | A button: a hand cursor, in the Tab order with a focus ring, and onClick. In a group, every face and the "+n" are buttons. |
 
 Initials are centred on their capitals in the theme's own font, measured on a live Perspective page at every size; the
@@ -7731,6 +7907,7 @@ All of our Perspective controls in **one module**: one download, one install and
 | **Text Field** | A text box that asks for input the way .NET's MaskedTextBox did: a `mask` (`(000) 000-0000`, `000-00-0000`, `>LL-0000-AA`) keeps its places as you type, paste or delete, and `value` holds the places only. Required, length, email, web address, IP, host, digits or your own pattern, each with a message under the box once you leave it (or once a Submit sets `touched`). A floating label, helper words, icons, words and grey add-ons at either end, a Look up button joined to the end (onButton) and a select joined to the start; clear, copy and show-password buttons; multi-line that grows. Sent on Enter or leaving, Esc puts it back; busy, then a tick or a cross while a script writes it. A wedge scanner's burst replaces the field (onScan), and `scan(text)` hands it one from a script; onCheck asks the gateway as you type. An SSN shows only its last 4 once left. Three looks, four sizes. | [TextField.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/TextField.md) |
 | **Number** | A number box for setpoints: its unit beside it, `min` and `max` refused and never sent, `softMin` and `softMax` that warn and ask for Enter twice, only the decimals allowed can be typed and a paste that isn't a number is refused whole; chevrons or big − and + for a touch panel that stop at the limits; the wheel only while focused; thousands grouped once left. Nothing is sent until Enter or leaving; busy, then a tick or a cross while a script writes it. | [Number.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Number.md) |
 | **Slider** | A value on a scale for a plant floor. Sent once when you let go (or live, a few times a second), Esc mid-drag puts it back; a burst of arrow keys sends once. `limitMin` and `limitMax` are shaded and can't be entered; past `softMin` or `softMax` it asks Send or Put back. `pv` marks the actual value beside the setpoint. Two or more `values` make a range or alarm limits, with a least `gap` and thumbs that push each other (and come back) or stop; each thumb can have its own limits, a caption and colour, or be fixed. Named stops (`labels`), hours as hh:mm, a log scale, a fill from zero. Ticks that thin out when crowded, tooltips that two close thumbs share, - and + that speed up when held, a box to type a value, an operator lock (tap the padlock; it locks again by itself). One `tone` or `color` for the fill, the thumb's ring and the focus halo; five thumb shapes, three tracks, colour bands, four sizes, across or upright; busy, then a tick or a cross while a script writes it. | [Slider.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Slider.md) |
+| **List Box** | A list to pick from that stays open. One row (a radio, the arrows move the choice) or many (checkboxes, Shift for a run, Ctrl+A, or click as in a file list). Rows carry an icon, a second line, and a short value at the right with a status dot; disabled rows say why. A search field from 12 rows, group headings that stay at the top, Select all, and `max` to limit the picks. `layout: dual` gives two linked lists, available and chosen: arrow buttons, a double-click, Enter or a drag move rows across and they fly there; the chosen side keeps the order added, A to Z, or one set by hand. `look` tint, solid or mark; `mark` checkbox, tick or none; four sizes; only the rows in sight are drawn, so 10,000 stay smooth. `onChange` says why the value changed; `onActivate` on a double-click or Enter. | [ListBox.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/ListBox.md) |
 | **Callout** | An inline message in a tone (info, good, warning, bad, neutral) with the tone's icon or your own, a bold title and text with light markup (`**bold**`, `` `code` ``, line breaks). Actions as buttons or links (onAction with their id), at the end or below; an × that folds it away (onDismiss; `dismissed` binds both ways, so a binding brings it back). Soft, outline or edge looks, four sizes up to touch; bad ones are announced to screen readers at once. | [Callout.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/Callout.md) |
 | **Side Navigation** | An app's menu down the left of the page: expanded, a rail of icons with tooltips, or hidden behind your app's hamburger (opening over the page with a shade), by the window's width (auto) or the user's own choice (Collapse, or a click on the app's name). Items open pages by their path and the current one follows the URL, so Back, refresh and links work; the user's collapsed or hidden choice is remembered. Two companions make a shell page with nothing to wire: Side Navigation Button (the app bar's hamburger, shown only while the menu is hidden) and Side Navigation Content (the current item's view). Built for dozens of pages: a search that narrows the menu as you type (Ctrl K), sections that fold and remember it, section names that stay at the top while scrolling, and a rail with one icon per section. Counts in coloured pills (dots in the rail), number keys 1 to 9, arrow keys, sections and one level of sub-items; a brand, an environment switcher, footer buttons and the user (onNavigate, onAction). Three densities, tint, bar or fill for the current item. | [SideNavigation.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/SideNavigation.md) |
 | **Stat Card** | A KPI tile: a label, the number (decimals, the locale's grouping, a unit) in its tone, a caption and an icon (top right or in a tile). Give it the previous value and it shows the change as a difference or a percent, green or red by which way is good for that number; a sparkline of recent values (area, line or bars); counts to a new value on a spring. Soft, plain or edge, three sizes; clickable with a selected ring, so a row of cards can filter a table (onClick). | [StatCard.md](https://github.com/Ectobox/EctoboxIgnitionModules/blob/main/StatCard.md) |

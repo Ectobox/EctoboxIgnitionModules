@@ -85,6 +85,7 @@ as well for anything that moves.
 | Property | What it does |
 |---|---|
 | `text`, `icon`, `iconPosition` | The words, the icon (`lucide/save`, `material/save`...), and where it sits: `left`, `right` or `top`. |
+| `align` | Where the icon and words sit across the button: `center` (default) or `start`, at the left padding, for a column of quiet buttons in a menu. |
 | `label` | What a screen reader says for an icon-only button. |
 | `tone` | `primary`, `secondary`, `success`, `warning`, `danger`, `info`: the theme's colours. |
 | `look` | `solid`, `soft`, `outline`, `quiet`, `link`. |
@@ -94,7 +95,7 @@ as well for anything that moves.
 | `hover` | `nudge` (leans toward the pointer), `lift` (also grows and casts a shadow), `none`. |
 | `followSystemMotion` | On: no lean, pulse or press when the computer asks for reduced motion. |
 | `enabled`, `reason` | Off greys it; `reason` says why when it is pointed at. |
-| `badge`, `dot` | A count or a word after the text; a small dot at the top right. |
+| `badge`, `dot` | A count or a word after the text (0 shows nothing, over 99 shows 99+); a small dot at the top right. |
 | `attention` | A ring pulses out until it goes false (Acknowledge). |
 | `href`, `newTab` | Makes it a link: a page of this project (`/orders/42`) or a web address (`http`, `https`, `mailto`, `tel`; a `javascript:` or `data:` link is ignored, so a bound value can't run script). A middle click opens a new tab. A link is always a click. |
 

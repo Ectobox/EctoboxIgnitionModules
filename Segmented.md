@@ -43,7 +43,7 @@ with all of Ectobox's Perspective controls.
 ```
 
 An option needs only a `value`; with no `label` it shows the value. `icon` goes before the label, `badge` (a count or a
-short word) after it, `tooltip` shows on hover, and `disabled` greys it out. `tone` puts a coloured status dot before the
+short word; 0 shows nothing, over 99 shows 99+) after it, `tooltip` shows on hover, and `disabled` greys it out. `tone` puts a coloured status dot before the
 label (Open in good, Fully received in warning), and `badgeTone` gives the count its own colour (a count of critical
 orders in bad, whichever option is picked); both take `neutral`, `accent`, `good`, `warning`, `bad`, `info`, `violet`
 or `teal`. The dot sits on the middle of the label's capitals at every size.

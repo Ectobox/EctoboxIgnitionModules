@@ -111,11 +111,53 @@ Give items `keywords` for the words people type that aren't in the label:
 A page opened from a bookmark or a link, forty rows down, shows in the middle of the menu: the menu scrolls to the
 current page whenever it is out of view.
 
+## A menu built at run time
+
+Many apps build `items` from a database when the page opens: the pages a site has, in the order an administrator set.
+These settings let such a menu do everything a hand-written one does, without bindings on single items:
+
+| Setting | What it does |
+|---|---|
+| `badgeTag` | A tag whose value is the item's count, with its provider: `[default]Receiving/ReceiptsWaiting`. The gateway follows the tag while the item is shown, with the user's tag security and no polling, and the count updates as the tag changes. Same rules as `badge` (over 99 is 99+, 0 shows nothing); a value that isn't good shows none. A `badge` given on the item wins, a 0 included, so leave `badge` empty on rows that use a tag. On items, sub-items and footer buttons. |
+| `roles` | Who sees a row: users with one of these roles (case ignored; a list, or comma text as a database column holds it). Empty: everyone. On a heading, every page under it also needs one of the heading's roles. A hidden row is gone, never greyed: search, number keys and counts leave it out, and its tag isn't followed. On items, headings, sub-items, footer buttons and `user.menu` entries. |
+| `asRoles`, `roleView` | Show the menu as users with these roles see it, for a menu editor's preview. `roleView` says whose roles decide: `user` (the default): the signed-in user's, or `asRoles` when it lists any; `asRoles`: exactly `asRoles`, so `[]` is a user with no roles; `all`: roles are ignored and every row shows. |
+| `href` | Open an address instead of a page of this project: another project's page (`/data/perspective/client/Operations/WorkOrders`) or a web page. Only http(s), mailto, tel and paths. `path`, if given too, still decides when the item is current. |
+| `alsoCurrentFor` | Other pages that belong to the item and show it as current, as its `path` does (and pages under them): `["/CreateEditWorkOrder"]` for Work orders. `currentItem` then gives your title on those pages too. |
+
+```json
+{"heading": "Receiving", "roles": ["Warehouse", "Supervisor"]},
+{"id": "receive", "label": "Receive", "icon": "lucide/package", "path": "/app/receive", "view": "App/Receive",
+ "badgeTag": "[default]Receiving/ReceiptsWaiting", "badgeTone": "warning", "roles": ["Warehouse"]},
+{"id": "wo", "label": "Work orders", "icon": "lucide/clipboard-list",
+ "href": "/data/perspective/client/Operations/WorkOrdersHome"}
+```
+
+<img width="1139" height="390" alt="A menu built at run time, seen as Supervisor: sections Receiving with Receive (3) and Quality with Holds (1) from tags, Everyone with How it's built current and Looks (another page); Alarms (3) in the footer and the user Sam Ortiz; beside it a See the menu as switch (Visitor, Receiving, Supervisor) and buttons that change the tags: A delivery arrives, One put away, All put away, Raise an alarm, Clear the alarms" src="assets/SideNavigation-4.png" />
+
+**`roles` is not security.** It only shortens the menu: every row, hidden or not, still reaches the browser, and a user
+can still type a page's URL. The page itself must check the user's roles. If the page names themselves are sensitive,
+filter the rows in the binding instead.
+
+**Every item that opens a page is a real link,** so a middle click, Ctrl+click or the browser's Open in new tab opens
+it in a new tab. A plain click stays in the app.
+
+**A user menu for shared terminals:** `user.menu` lists entries (Switch user, Sign out) shown beside the user, in the
+expanded menu, the rail or the menu open over the page; a pick fires `onAction` with the entry's id. Each entry's
+`tone` colours its icon, never its words.
+
+```python
+# onAction
+if event.id == 'switch':
+	system.perspective.login(forceAuth=True)
+elif event.id == 'signout':
+	system.perspective.logout()
+```
+
 ## Settings
 
 | Property | What it does |
 |---|---|
-| `items` | The menu, top to bottom. A row with `heading` (and no id) is a section heading. An item has `id` (empty: its label), `label`, `icon`, `badge` (a count: over 99 shows 99+, 0 none), `badgeTone`, `shortcut` (1 to 9), `path`, `view` and `params` (what Side Navigation Content shows), `keywords` (more words the search finds it by), `disabled` and `children` (one level of sub-items). A heading row's `icon` stands for its section in the rail. Ids are made unique: the first keeps its id, a repeated sub-item's becomes its parent's id, a slash and its label (`quality/Overview` for a second Overview under the `quality` item), and any other repeat takes a number (`Overview (2)`). |
+| `items` | The menu, top to bottom. A row with `heading` (and no id) is a section heading. An item has `id` (empty: its label), `label`, `icon`, `badge` (a count: over 99 shows 99+, 0 none), `badgeTone`, `badgeTag`, `shortcut` (1 to 9), `path`, `href`, `alsoCurrentFor`, `view` and `params` (what Side Navigation Content shows), `keywords` (more words the search finds it by), `roles`, `disabled` and `children` (one level of sub-items). See A menu built at run time. A heading row's `icon` stands for its section in the rail. Ids are made unique: the first keeps its id, a repeated sub-item's becomes its parent's id, a slash and its label (`quality/Overview` for a second Overview under the `quality` item), and any other repeat takes a number (`Overview (2)`). |
 | `current` | The current item's id. Empty (the default) follows the URL: the item whose path is the longest match, so `/app/orders/41` keeps Work orders current. |
 | `currentItem` | Written by the menu: the current item's `id`, `label`, `path` and `view`. |
 | `mode` | `auto` (default): by the window's width. `expanded`, `rail` or `hidden`: always that. |
@@ -125,13 +167,13 @@ current page whenever it is out of view.
 | `open` | While hidden: true shows the menu over the page (`hiddenStyle` over) or beside it (`push`). The Button sets it. |
 | `railBelow`, `hiddenBelow` | The window widths for auto: 1100 and 768 px. |
 | `expandedWidth` | The expanded menu's width, 248 px by default (plus its 1 px border). The rail is 52, 56 or 64 px by density. |
-| `brand` | `name`, `logo` (an icon in a square of the menu's tone, or an image URL) and `site` (a short code in a chip). |
+| `brand` | `name`, `logo` (an icon in a square of the menu's tone, or an image URL, drawn at the row's height in its own shape: a tall or wide logo sits next to the name) and `site` (a short code in a chip). |
 | `allowHide` | The chevron beside the brand, and a click on the brand, hide the menu on any screen. On by default. Offered only while a Side Navigation Button on the page can bring the menu back; a remembered hidden choice with no Button on the page is forgotten and the menu shown. |
 | `environment` | A switcher saying which plant or system this is (`onAction` id `environment`). |
 | `search`, `searchAfterPick` | `filter`: the search field (see Dozens of pages); after a pick it clears (default) or `keep`s the results. `action`: a Search button that fires `onAction` id `search` (also Ctrl K), for your own search. `off` (default). |
 | `sections`, `stickySections`, `railIcons` | Section headings `fold` (default), `one` open at a time or `fixed`; names stay at the top while scrolling (default); the rail by `items` (default) or `sections`. |
-| `collapseButton`, `footerItems`, `user` | Collapse / Expand at the bottom; your own buttons (`id`, `label`, `icon`, and a `path` to open; `onAction` with their id); who is signed in (`onAction` id `user`). |
-
+| `collapseButton`, `footerItems`, `user` | Collapse / Expand at the bottom; your own buttons (`id`, `label`, `icon`, a `path` to open, a count with `badge`, `badgeTone` or `badgeTag`, and `roles`; `onAction` with their id); who is signed in: `name`, `role`, `initials`, `image`, `tooltip` (the hover text, e.g. every role they hold) and `menu` (entries with `id`, `label`, `icon`, `tone`, `roles`; with no menu a click fires `onAction` id `user`). |
+| `asRoles`, `roleView` | Show the menu as these roles see it (a preview). `roleView`: `user` (default; the signed-in user's roles, or `asRoles` when it lists any), `asRoles` (exactly; `[]` is no roles) or `all` (roles ignored). |
 | `currentStyle` | How the current item shows: `tint` (default), `bar` or `fill`. |
 | `shortcuts` | The number keys: `always` shown (default), shown on `hover`, or `off`. |
 | `railLabels`, `railBadges` | In the rail: a `tooltip` with the label (default) or a `flyout` with the sub-items too; counts as a `dot` (default) or the `count`. |
@@ -166,8 +208,8 @@ every icon sits in the same column expanded and in the rail, centred in the rail
 
 | Event | When | Payload |
 |---|---|---|
-| `onNavigate` | The user picked an item (an item with a path has already opened it). Picking the current item again fires nothing and adds no history entry. | `id`, `label`, `path`, `how` (`click`, `key`, `shortcut` or `search`: Enter in the search field) |
-| `onAction` | Search, the environment, the user, or a footer button. | `id` |
+| `onNavigate` | The user picked an item (an item with a path has already opened it; one with an `href` is about to). Picking the current item again fires nothing and adds no history entry. | `id`, `label`, `path`, `href`, `how` (`click`, `key`, `shortcut` or `search`: Enter in the search field) |
+| `onAction` | Search, the environment, the user, an entry of the user's menu, or a footer button. | `id` |
 
 ## See it working
 
@@ -176,6 +218,7 @@ each beside exactly how it is built:
 
 | Page | Shows |
 |---|---|
+| A menu built at run time | Counts that follow tags, rows by role and a preview as a role, a link to another page, and a user menu. Press the buttons and watch the counts; switch who you see it as. |
 | The plant app | A whole app built as a shell page: Lines, Work orders, Downtime and Rejects with the plant's counts. Collapse it, hide it, make the window narrow, press Back, reload. |
 | Dozens of pages | The plant app with all 56 of its pages: search as you type, sections that fold, names that stay at the top, a rail with one icon per section under 1100 px. Opens on Calibration, far down the menu. |
 | How it's built | The shell page's three components and its items; the settings behind Dozens of pages; the menu collapsing to icons and hiding behind a hamburger. |

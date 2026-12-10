@@ -45,7 +45,7 @@ Ectobox's Perspective controls.
 ```
 
 An option needs only a `value`; with no `label` it shows the value. `icon` goes before the label (a Lucide or any
-Ignition icon, or a picture's URL, drawn round), `badge` after it (`badgeTone` gives the count its own colour, e.g. `bad`), and `tooltip` shows on hover. With `mode` choice,
+Ignition icon, or a picture's URL, drawn round), `badge` after it (a count or a short word: 0 shows nothing, over 99 shows 99+; `badgeTone` gives the count its own colour, e.g. `bad`), and `tooltip` shows on hover. With `mode` choice,
 `value` is one value; with filter it is the list of ticked values, in the options' order.
 
 ### The user's own list

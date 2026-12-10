@@ -40,7 +40,7 @@ Ectobox's Perspective controls.
 ```
 
 A step needs only an `id` and a `label`. `description` shows beside a vertical stepper's steps and in the tooltip;
-`icon` shows in the marker with `markers` icon; `badge` takes a count or a short word, and `badgeTone` gives it its own colour (`bad` for a count of problems);
+`icon` shows in the marker with `markers` icon; `badge` takes a count or a short word (0 shows nothing, over 99 shows 99+), and `badgeTone` gives it its own colour (`bad` for a count of problems);
 `caption` is a small line above the label (Optional, or Step 1); `optional` marks it Optional.
 
 ### A wizard

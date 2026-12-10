@@ -89,7 +89,7 @@ room as the person it hides. Bind `people` to a query or a script's list.
 | `badge`, `max` | A count on the top-right edge; 0 or empty shows none, past `max` (99) it says 99+. The component's box takes in the part that sticks out, so nothing is cut off and the face stays centred in a row. |
 | `showName`, `subtitle` | The name beside the avatar, and a quieter line under it. |
 | `people`, `maxPeople` | A group: each person takes `name`, `text`, `image`, `icon`, `tone`, `status` and `tooltip`; `maxPeople` (4) before "+n". |
-| `tooltip` | Shown on hover and read by screen readers. Empty uses the name (and the status). |
+| `tooltip` | Shown on hover, over the whole avatar (the name and subtitle too, with `showName`). Empty uses the name (and the status). A screen reader always hears the name; the tooltip is extra. |
 | `clickable` | A button: a hand cursor, in the Tab order with a focus ring, and onClick. In a group, every face and the "+n" are buttons. |
 
 Initials are centred on their capitals in the theme's own font, measured on a live Perspective page at every size; the
