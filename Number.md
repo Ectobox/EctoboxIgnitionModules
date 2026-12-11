@@ -80,7 +80,7 @@ system.util.invokeAsynchronous(Work)
 | `align` | `right` (numbers line up in a column) or `left`. |
 | `wheel` | The mouse wheel steps it, only while it has focus, so scrolling a page never changes a value. |
 | `readOnly`, `enabled`, `reason` | Read-only can be selected and copied; disabled greys it, and `reason` says why when it is pointed at. |
-| `size`, `look` | `small` 29 px, `medium` 34, `large` 41, `touch` 48; `outline`, `soft` or `line`. |
+| `size`, `look` | `small` 29 px, `medium` 34, `large` 42, `touch` 48; `outline`, `soft` or `line`. |
 | `showErrors`, `touched` | When an error shows: on `leave`, while `typing`, or only once `touched` is true. |
 | `leave` | Leaving a changed field: `commit` sends it (a value past a soft limit waits for Enter twice), `keep` leaves it changed and not sent, `revert` puts it back. |
 | `busy`, `busyOnCommit`, `result`, `resultMessage`, `timeout` | Busy while a script writes it; `result` `success` shows a tick, `error` a cross and `resultMessage`. Busy longer than `timeout` says No answer. |

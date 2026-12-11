@@ -115,7 +115,7 @@ With `search` server, a scan asks the gateway at once and picks when the answer 
 | `highlight` | On (default): the typed words are marked in each row. |
 | `showKeyword` | On (default): when only a hidden keyword matched, the row says which ("matches SEN-0011 Cobalt Oxide"). |
 | `rows` | Rows shown before the list scrolls (8). |
-| `size` | Box height: `small` 29 px, `medium` 34 (default), `large` 41, `touch` 48: the Segmented Control's, so the two line up. |
+| `size` | Box height: `small` 29 px, `medium` 34 (default), `large` 42, `touch` 48: the Segmented Control's, so the two line up. |
 | `enabled` | Off greys the control; it can't be opened. |
 
 The typed text and the icons sit centred on the capitals in the theme's own font; the gaps either side are equal at every

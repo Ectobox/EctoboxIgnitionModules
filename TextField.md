@@ -135,7 +135,7 @@ over. A required field you only tabbed through doesn't complain until then.
 | `startOptions`, `startOption` | A select joined to the start: strings, or `{value, label}`. `startOption` is the one picked; bind it both ways. |
 | `clearable`, `copyable` | An × that empties it (and sends the empty value); a copy button. |
 | `readOnly`, `enabled`, `reason` | Read-only can be selected and copied (a dashed border says so). Disabled greys it; `reason` says why when it is pointed at. |
-| `size`, `look` | `small` 29 px, `medium` 34, `large` 41, `touch` 48; `outline`, `soft` (filled) or `line` (a line under it). |
+| `size`, `look` | `small` 29 px, `medium` 34, `large` 42, `touch` 48; `outline`, `soft` (filled) or `line` (a line under it). |
 | `showErrors`, `touched` | When an error shows: on `leave`, while `typing`, or only once `touched` is true. |
 | `commitOn`, `changeDelay` | `enter` (Enter or leaving), or `typing`: also sent `changeDelay` ms after the last key. |
 | `leave` | Leaving a changed field: `commit` sends it, `keep` leaves it changed and not sent (a dot says so), `revert` puts it back. |

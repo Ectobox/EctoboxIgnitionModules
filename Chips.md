@@ -85,7 +85,7 @@ on to make them buttons that fire `onChipClick`.
 | `appearance` | `soft` (default): tints of the colour with a thin ring. `solid`: picked and own chips filled, their text white (dark on amber). `outline`: a line, filled lightly when picked. |
 | `tone` | The colour of the picked choice, the ticked filters and the user's own chips: `accent` (default, the theme's), `neutral`, `good`, `warning`, `bad`, `info`, `violet`, `teal`. Unpicked chips are neutral. An option's own `tone` wins. |
 | `color` | A colour of your own instead of `tone`. |
-| `size` | Chip height: `small` 25 px, `medium` 31 (default), `large` 36, `touch` 48 for panel screens and gloves. |
+| `size` | Chip height: `small` 25 px, `medium` 32 (default), `large` 36, `touch` 48 for panel screens and gloves. |
 | `wrap` | `wrap` (default) onto more lines, or `scroll`: one line that scrolls sideways. |
 | `enabled` | Off greys the control and nothing can be changed. |
 

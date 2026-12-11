@@ -102,7 +102,7 @@ the second digit (250, 260) and Shift a tenfold.
 | `orientation`, `reverse` | Across or upright; high at the left (or the top). |
 | `lock`, `relock`, `locked` | An operator lock: tap the padlock to adjust; it locks again after `relock` seconds untouched. `locked` is written, and a script can set it. |
 | `tone`, `color` | The accent: a theme colour, or any colour. |
-| `thumbShape`, `track`, `trackEnds`, `size` | `circle`, `square`, `pill`, `bar`, `grip`; `thin`, `medium`, `thick`; round or square ends; `small` 29 px, `medium` 34, `large` 41, `touch` 48. |
+| `thumbShape`, `track`, `trackEnds`, `size` | `circle`, `square`, `pill`, `bar`, `grip`; `thin`, `medium`, `thick`; round or square ends; `small` 29 px, `medium` 34, `large` 42, `touch` 48. |
 | `sends`, `liveRate`, `trackClick` | `release` or `live` (at most `liveRate` writes a second while dragging); a click on the track jumps there or takes a large step toward it. |
 | `readOnly`, `enabled`, `reason` | Read-only can be focused and read; disabled greys it and `reason` says why under it. |
 | `busy`, `busyOnCommit`, `result`, `resultMessage`, `timeout` | Busy while a script writes it; `result` `success` shows a tick, `error` a cross and `resultMessage`. Busy longer than `timeout` says No answer. |

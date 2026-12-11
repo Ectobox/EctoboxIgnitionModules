@@ -21,6 +21,7 @@ restart, instead of eight.
 | **Number** | A setpoint box: its unit beside it, hard limits never sent past, soft limits that ask first, steppers big enough for a glove, busy then a tick or a cross while your script writes it. | [Number.md](Number.md) |
 | **Slider** | A value on a scale, sent when you let go: limits the thumb can't pass (shaded), soft limits that ask first, the actual value beside the setpoint, an operator lock; one thumb, a range or alarm limits LL to HH; named stops, hours or a log scale; ticks, tooltips, - and + and a value box; across or upright, any colour. | [Slider.md](Slider.md) |
 | **List Box** | A list to pick from that stays open: one row or many, with search, group headings that stay at the top, Select all and a limit; rows with an icon, a second line and a status at the right; or two linked lists, available and chosen, whose rows fly across, the chosen side in the order added, A to Z or by hand; tint, solid or mark looks, 10,000 rows smooth. | [ListBox.md](ListBox.md) |
+| **List View** | A scrolling list where every item is a view you design (a work order, an alarm, a machine card), in rows or a grid of cards, grouped under headings that stay at the top; pick one or many, swipe an item for an action, drag to reorder, load more at the end or page by page, new items sliding in at the top of a live feed while the one being read stays still; placeholders, failed and empty states; thousands of items stay quick. | [ListView.md](ListView.md) |
 | **Callout** | A message inside the page in a tone (info, good, warning, bad, neutral): an icon, a title and text with **bold** and `code`, actions that fire onAction, and an × that closes it (dismissed binds both ways). Soft, outline or edge, four sizes. | [Callout.md](Callout.md) |
 | **Side Navigation** | An app's menu down the left that fits the screen: full, a rail of icons, or hidden behind your hamburger, by the window's width or the user's choice. Opens pages by URL and follows the URL for the current item; counts, number keys 1 to 9, sections and sub-items; a search, folding sections and a rail by section for menus with dozens of pages; built for a shell page. | [SideNavigation.md](SideNavigation.md) |
 | **Stat Card** | One number that matters: a label, the number in its tone, a unit, a caption and an icon; the change against a previous value, green or red by which way is good; a sparkline; counts to a new value; clickable to filter a table. | [StatCard.md](StatCard.md) |
@@ -48,6 +49,9 @@ Font License), served by the module, or the copy installed on the computer if th
 #007AFF in light and #0A84FF in dark, with white text on it. Ignition's primary and secondary buttons get even padding
 and a 32 px height.
 
+Each tells the browser whether it is light or dark, so in `ectobox-dark` the browser's own parts (scrollbars, a plain
+select's list, date pickers) are dark too.
+
 To start every session in one, set `theme` in the project's Session Properties to `ectobox-light` or `ectobox-dark`.
 To let users switch, bind a Dropdown's or Segmented Control's `value` both ways to `session.props.theme`.
 
@@ -61,6 +65,30 @@ Perspective's `--neutral-60` when it doesn't. A theme whose grey is too faint fo
 ```
 
 To change one control only, set its own token (`--ecto-grid-muted`, `--ecto-tb-muted` and the rest) on its style or a style class.
+
+## Status colours
+
+Every control's status colours (badges, pills, chips, dots, tones, field errors) come from six variables. Unset, each
+control uses its own colours, as before; a theme sets one variable and every control follows:
+
+| Variable | Used for | When unset |
+|---|---|---|
+| `--ecto-tone-bad` | the `bad` tone, and field errors | `#e5484d` |
+| `--ecto-tone-warning` | the `warning` tone | `#ffb224` |
+| `--ecto-tone-good` | the `good` tone | `#30a46c` |
+| `--ecto-tone-info` | the `info` tone | `#0090ff` |
+| `--ecto-tone-accent` | the `accent` tone | the theme's `--callToAction` |
+| `--ecto-tone-neutral` | the `neutral` tone | the theme's `--neutral-50` |
+
+```css
+:root { --ecto-tone-bad: var(--error); }   /* the Perspective theme's red */
+:root { --ecto-tone-warning: #ad5f00; }     /* or any colour */
+```
+
+The Button, Datagrid, Breadcrumb and Process Map read these first, then the theme's `--error`, `--warning`, `--success`
+and `--info`. The lighter and darker shades each control makes from a tone follow the new colour, and words on a solid
+fill turn white when the fill is dark. Chart series, colour scales and the Speed Dial's palette are not statuses and
+don't change.
 
 ## Icons
 
@@ -109,7 +137,7 @@ need no changes.
   the Modules page.
 - **Saved Datagrid layouts carry over.** Each user's column layout is kept in the gateway's internal database, and the
   suite reads it from the same place.
-- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 30 controls.` instead of each
+- **One startup line.** The suite logs `Ectobox Perspective Component Suite started: 31 controls.` instead of each
   control's own startup lines. If one control ever fails to start, the line names it and the others still run.
 - **Pages reload once.** As after any module change, open Perspective sessions reconnect after the restart and pick up
   the new module.

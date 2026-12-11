@@ -122,7 +122,7 @@ skip it if `searchText` has moved on (a late answer). This is the same handshake
 | `multiple` | Pick several; `value` is a list. |
 | `placeholder` | What the empty box says. |
 | `icon` | An icon at the left while nothing is picked (a picked row's own mark or icon shows there once it is). |
-| `size` | `small` 29 px, `medium` 34 (default), `large` 41, `touch` 48: Search Select's and the Segmented Control's heights. |
+| `size` | `small` 29 px, `medium` 34 (default), `large` 42, `touch` 48: Search Select's and the Segmented Control's heights. |
 | `look` | `outline` (default), `soft` (filled, no line), `quiet` (only text and chevron until pointed at, for toolbars). |
 | `clearable` | On (default): an × clears `value`. |
 | `monospace` | Labels in a fixed-width font, for codes that line up. |

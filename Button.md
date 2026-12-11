@@ -13,7 +13,7 @@ percentage, then a tick or a cross.
 - **The theme's colours, or yours.** primary, secondary, success, warning, danger and info come from the Perspective
   theme, so light, dark and custom themes just work. Pick your own background and text colour in the Designer's colour
   picker; left empty, the text on a filled button is white, or near-black on a light colour (yellow, amber, light green, light grey).
-- **Five looks, four sizes.** solid, soft, outline, quiet and link; 29, 34, 41 and 48 px, the same heights as the
+- **Five looks, four sizes.** solid, soft, outline, quiet and link; 29, 34, 42 and 48 px, the same heights as the
   Dropdown and the Segmented Control, so they line up in a row.
 - **Hold to confirm.** Press and hold: a thick line runs around the border, and it fires when the line closes. Let go
   early, or slide off, and nothing happens.
@@ -90,7 +90,7 @@ as well for anything that moves.
 | `tone` | `primary`, `secondary`, `success`, `warning`, `danger`, `info`: the theme's colours. |
 | `look` | `solid`, `soft`, `outline`, `quiet`, `link`. |
 | `background`, `textColor` | Your own colours, from the Designer's colour picker. Empty uses `tone`. |
-| `size` | `small` 29 px, `medium` 34, `large` 41, `touch` 48. |
+| `size` | `small` 29 px, `medium` 34, `large` 42, `touch` 48. |
 | `shape` | `rounded` or `pill` (an icon-only pill is a circle). |
 | `hover` | `nudge` (leans toward the pointer), `lift` (also grows and casts a shadow), `none`. |
 | `followSystemMotion` | On: no lean, pulse or press when the computer asks for reduced motion. |

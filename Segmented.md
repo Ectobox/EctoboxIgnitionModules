@@ -66,7 +66,7 @@ A value that matches no option picks none, and the thumb hides.
 | Property | Choices |
 |---|---|
 | `layout` | `fit` (default): each option as wide as its label. `stretch`: the options share the component's width equally. |
-| `size` | Segment height: `small` 29 px, `medium` 34 (default), `large` 41, `touch` 48 for panel screens and gloves. |
+| `size` | Segment height: `small` 29 px, `medium` 34 (default), `large` 42, `touch` 48 for panel screens and gloves. |
 | `appearance` | `soft` (default): the thumb is a tint of the colour with a thin ring. `solid`: filled with the colour, its label white (dark on amber). |
 | `tone` | `accent` (default, the theme's), `neutral` (a raised white thumb), `good`, `warning`, `bad`, `info`, `violet`, `teal`. |
 | `color` | A colour of your own for the thumb, instead of `tone`. |
