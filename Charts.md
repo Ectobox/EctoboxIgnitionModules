@@ -18,7 +18,7 @@ properties that are actually pleasant to bind in the Designer.
 | **Line** | `ectobox.chart.line` | Multi-series trends (smooth / straight / step). |
 | **Area** | `ectobox.chart.area` | Trends with gradient fill; volumes. |
 | **Column** | `ectobox.chart.column` | Vertical grouped bars. |
-| **Bar** | `ectobox.chart.bar` | Horizontal ranked bars. |
+| **Bar** | `ectobox.chart.bar` | Horizontal bars in the order the rows come; long category names. |
 | **Scatter** | `ectobox.chart.scatter` | Numeric X/Y correlations. |
 | **Bubble** | `ectobox.chart.bubble` | Three dimensions (X, Y, size). |
 | **Pie** | `ectobox.chart.pie` | Proportions. |
@@ -31,8 +31,9 @@ properties that are actually pleasant to bind in the Designer.
 | **Sankey** | `ectobox.chart.sankey` | Where a quantity goes: hours into running and stops, parts into good and scrap, energy into lines. |
 | **Mind Map** | `ectobox.chart.mindmap` | Ideas around one or more centres, with links between any two: loss trees, plant maps, root causes. |
 | **Timeline** | `ectobox.chart.timeline` | Events along an axis, left to right or top to bottom: a shift log, a week of stops, a project plan. |
+| **Pareto Chart** | `ectobox.chart.pareto` | What causes most of it: reasons ranked, the running total, the few that make 80%, drilling into causes. See [ParetoChart.md](ParetoChart.md). |
 
-All sixteen appear in the Designer palette under the **Ectobox Charts** category.
+All seventeen appear in the Designer palette under the **Ectobox Charts** category.
 
 ## Why it's different
 - **Hand-built SVG** — no ApexCharts/Chart.js/vendor bundle. Small, fast, and fully ours to shape.

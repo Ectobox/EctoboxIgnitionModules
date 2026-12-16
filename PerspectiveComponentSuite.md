@@ -31,7 +31,8 @@ restart, instead of eight.
 | **Badge** | A small status label or count (NEW, Paused, 12, 99+) or a status dot with words beside it that can pulse, alone, on its own icon, or on any component dropped into it; soft, solid or outline in any tone or your own colour, four sizes, clickable when asked. | [Badge.md](Badge.md) |
 | **Avatar** | A person as a picture or initials in their own stable colour (never red or amber), with a status dot and a count; a machine or site as a rounded tile; the name beside it; a group that folds to +3. | [Avatar.md](Avatar.md) |
 | **Alerts** | Toasts, message boxes and loading overlays, fired from any script. | [Alerts.md](Alerts.md) |
-| **Charts** | Sixteen animated SVG charts, including an SPC control chart, a state timeline, a Sankey, a mind map and a timeline. | [Charts.md](Charts.md) |
+| **Charts** | Seventeen animated SVG charts, including an SPC control chart, a state timeline, a Sankey, a mind map, a timeline and a Pareto chart. | [Charts.md](Charts.md) |
+| **Pareto Chart** | What causes most of it: reasons ranked largest first, the running total, and the few that make 80% coloured, with a sentence that says it; the tail folded into Other; click a bar to see its causes or what Other holds; last week's amounts as marks; bars that slide to their new places as the numbers change. Part of Charts. | [ParetoChart.md](ParetoChart.md) |
 | **Diagrams** | Flowcharts, state, sequence and Gantt diagrams written as text, live from tags. | [Diagrams.md](Diagrams.md) |
 | **Drag List** | A list the user reorders by dragging. | [DragList.md](DragList.md) |
 | **Dropdown Button** | One button that opens a menu of actions. | [DropdownButton.md](DropdownButton.md) |
